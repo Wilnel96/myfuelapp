@@ -1164,31 +1164,41 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
               {selectedVehicle && (
                 <button
                   type="button"
+                  disabled={loading}
                   onClick={async () => {
                     setError('');
-                    if (unreturnedVehicleWarning) {
-                      const isQualified = await checkDriverLicenseQualifies(driverId, selectedVehicle!);
-                      if (!isQualified) {
-                        setLicenseWarning(true);
-                        setStep('confirm-license-warning');
-                        return;
-                      }
-                      setLicenseWarning(false);
+                    setLoading(true);
+                    try {
+                      if (unreturnedVehicleWarning) {
+                        const isQualified = await checkDriverLicenseQualifies(driverId, selectedVehicle!);
+                        if (!isQualified) {
+                          setLicenseWarning(true);
+                          setStep('confirm-license-warning');
+                          return;
+                        }
+                        setLicenseWarning(false);
 
-                      const hasPrdp = checkDriverPrdpQualifies(selectedVehicle!);
-                      if (!hasPrdp) {
-                        setPrdpWarning(true);
-                        setStep('confirm-prdp-warning');
-                        return;
+                        const hasPrdp = checkDriverPrdpQualifies(selectedVehicle!);
+                        if (!hasPrdp) {
+                          setPrdpWarning(true);
+                          setStep('confirm-prdp-warning');
+                          return;
+                        }
+                        setPrdpWarning(false);
                       }
-                      setPrdpWarning(false);
+                      await loadExpectedOdometer(selectedVehicle!.id);
+                      goToOdometer();
+                    } catch (err: any) {
+                      console.error('Continue to odometer failed:', err);
+                      setError(err?.message || 'Could not continue to the odometer step. Please check your connection and try again.');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } finally {
+                      setLoading(false);
                     }
-                    await loadExpectedOdometer(selectedVehicle!.id);
-                    goToOdometer();
                   }}
-                  className="w-full bg-green-600 text-white py-4 rounded-lg font-semibold hover:bg-green-700 transition-colors"
+                  className="w-full bg-green-600 text-white py-4 rounded-lg font-semibold hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
                 >
-                  Continue to Odometer Reading
+                  {loading ? 'Loading...' : 'Continue to Odometer Reading'}
                 </button>
               )}
 
