@@ -77,7 +77,6 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
       .then(setCurrentlyDrawnVehicle)
       .catch(() => setCurrentlyDrawnVehicle(null));
   }, []);
-
   useEffect(() => {
     if (vehicleSearch.trim() === '') {
       setFilteredVehicles(vehicles);
@@ -224,17 +223,21 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
   const goToOdometer = () => {
     if (!vehicleIdentifiedByScan && selectedVehicle) {
       // Log an exception whenever a vehicle is drawn without a license disk scan
-      // Fire-and-forget: non-critical, must not block navigation
-      supabase.from('vehicle_exceptions').insert({
-        vehicle_id: selectedVehicle.id,
-        driver_id: driverId,
-        organization_id: organizationId,
-        exception_type: 'license_disk_not_scanned',
-        description: `Vehicle ${selectedVehicle.registration_number} drawn via manual selection without license disk scan verification.`,
-        expected_value: 'License disk scan',
-        actual_value: 'Manual entry — disk not scanned',
-        resolved: false,
-      }).catch(() => {/* non-critical */});
+      // Fire-and-forget: non-critical, must not block navigation.
+      // Don't chain .catch on the query builder itself — it isn't a thenable.
+      (async () => {
+        const { error: insertErr } = await supabase.from('vehicle_exceptions').insert({
+          vehicle_id: selectedVehicle.id,
+          driver_id: driverId,
+          organization_id: organizationId,
+          exception_type: 'license_disk_not_scanned',
+          description: `Vehicle ${selectedVehicle.registration_number} drawn via manual selection without license disk scan verification.`,
+          expected_value: 'License disk scan',
+          actual_value: 'Manual entry — disk not scanned',
+          resolved: false,
+        });
+        if (insertErr) console.error('license_disk_not_scanned exception not logged:', insertErr);
+      })();
       setVehicleIdentifiedByScan(true);
     }
 
@@ -244,20 +247,19 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
     setStep('enter-odometer');
 
     // Check if the organization has any active trailers (non-blocking)
-    supabase
-      .from('trailers')
-      .select('id, registration_number, description, gvm_weight')
-      .eq('organization_id', organizationId)
-      .eq('status', 'active')
-      .is('deleted_at', null)
-      .order('registration_number')
-      .then(({ data: trailers }) => {
-        if (trailers && trailers.length > 0) {
-          setAvailableTrailers(trailers);
-          setStep('select-trailer');
-        }
-      })
-      .catch(() => {/* trailer lookup failed — stay on enter-odometer */});
+    (async () => {
+      const { data: trailers } = await supabase
+        .from('trailers')
+        .select('id, registration_number, description, gvm_weight')
+        .eq('organization_id', organizationId)
+        .eq('status', 'active')
+        .is('deleted_at', null)
+        .order('registration_number');
+      if (trailers && trailers.length > 0) {
+        setAvailableTrailers(trailers);
+        setStep('select-trailer');
+      }
+    })().catch(() => {/* trailer lookup failed — stay on enter-odometer */});
   };
 
   const checkTrailerLicenseQualifies = async (trailer: Trailer): Promise<boolean> => {
