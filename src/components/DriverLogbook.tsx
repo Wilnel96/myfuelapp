@@ -1169,7 +1169,8 @@ export default function DriverLogbook({ organizationId, driverId, driverName, on
   }
 
   const isListeningNow = isListening;
-  const lastEntry = entries.length > 0 ? entries[entries.length - 1] : null;
+  // entries are sorted newest-first (opening_km desc), so [0] is the most recent
+  const lastEntry = entries.length > 0 ? entries[0] : null;
   const suggestedOpenKm = lastEntry?.closing_km != null ? lastEntry.closing_km : selectedTrip.odometerReading;
 
   return (
