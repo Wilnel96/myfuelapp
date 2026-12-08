@@ -188,6 +188,10 @@ export default function BackOffice({ userRole, isManagementOrg, isRealSuperAdmin
     }
   };
 
+  // Permission flags used throughout the views below — must be defined before use.
+  const isMgmtOrg = isRealSuperAdmin || isManagementOrg;
+  const isFullAccess = isRealSuperAdmin || mgmtPerms?.isMainUser || mgmtPerms?.isSecondaryMainUser;
+
   if (loadingPerms) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -414,11 +418,6 @@ export default function BackOffice({ userRole, isManagementOrg, isRealSuperAdmin
       </div>
     );
   }
-
-  const isMgmtOrgCheck = isRealSuperAdmin || isManagementOrg;
-  // Build main menu based on user type and permissions
-  const isMgmtOrg = isRealSuperAdmin || isManagementOrg;
-  const isFullAccess = isRealSuperAdmin || mgmtPerms?.isMainUser || mgmtPerms?.isSecondaryMainUser;
 
   const menuItems = [
     // Management org entry point
