@@ -1171,6 +1171,29 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
         console.log('[FuelPurchase] ⚠️ Tank capacity warning received:', result.warning);
       }
 
+      // Exception: driver paid a different price per litre than the garage's recorded price
+      const garagePrice = selectedGarage.fuel_prices?.[drawnVehicle.fuel_type || ''] || 0;
+      const enteredPrice = parseFloat(formData.pricePerLiter);
+      if (garagePrice > 0 && Math.abs(enteredPrice - garagePrice) > 0.005) {
+        const { error: priceExceptionError } = await supabase
+          .from('vehicle_exceptions')
+          .insert({
+            vehicle_id: drawnVehicle.id,
+            driver_id: driver.id,
+            organization_id: driver.organizationId,
+            exception_type: 'fuel_price_override',
+            description: `Driver entered a different fuel price at ${selectedGarage.name}. Recorded price for ${drawnVehicle.fuel_type || 'fuel'}: R${garagePrice.toFixed(2)}/L. Price entered by driver: R${enteredPrice.toFixed(2)}/L for ${formData.liters} L (total R${totalAmount.toFixed(2)}).`,
+            expected_value: `R${garagePrice.toFixed(2)}/L`,
+            actual_value: `R${enteredPrice.toFixed(2)}/L`,
+            transaction_type: 'refuel',
+            resolved: false,
+          });
+
+        if (priceExceptionError) {
+          console.error('Failed to log price override exception:', priceExceptionError);
+        }
+      }
+
       if (locationMismatch && distanceFromGarage !== null) {
         const { error: exceptionError } = await supabase
           .from('vehicle_exceptions')

@@ -3,11 +3,12 @@
 ## Product intent & audience
 
 - System for managing garage refueling transactions and invoicing.
-- Primary actors: garages (service providers) and clients (vehicle owners/operators).
+- Primary actors: garages (service providers), clients (vehicle owners/operators), and drivers (vehicle users).
 - Core flow: client refuels at a garage → invoice generated → emailed to client.
 - Garage profiles store contact details including email address.
 - Supports bulk import of garages from Excel (e.g. TotalEnergies), mapped to spreadsheet column headings.
 - Fuel pricing is zone-driven: each garage has a "Price Zone" and inherits its zone's fuel prices.
+- Drivers log refuel purchases and may override the fuel price; overrides are tracked as exceptions.
 
 ## Brand personality & voice
 
@@ -28,6 +29,8 @@
 - Invoices delivered as PDF attachments via email; sending supports configurable frequency (at least "instant").
 - Garage spreadsheet import populates names/contact details only; imported garages get status "pending" and default password "123456".
 - Garage email addresses may be missing from profiles.
+- **Driver price overrides (implemented):** Drivers can edit the fuel price on the purchase screen. If the entered price differs from the garage's recorded price for that fuel type, a "Fuel price changed by driver" exception is logged (garage, recorded price, entered price, litres, total).
+- Exception reports route to the vehicle's Driver user, falling back to the main user if no Driver user exists. The email trigger fires for every new exception row and attaches a PDF report; email service was redeployed to title this exception type properly.
 
 ## Open questions & assumptions
 
