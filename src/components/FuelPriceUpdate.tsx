@@ -30,7 +30,7 @@ export default function FuelPriceUpdate() {
 
     const [zonesRes, garagesRes] = await Promise.all([
       supabase
-        .from('price_zone_references')
+        .from('zone_fuel_prices')
         .select('price_zone, ulp93_price, ulp95_price'),
       supabase
         .from('garages')
@@ -50,7 +50,7 @@ export default function FuelPriceUpdate() {
 
     const garageRows = (garagesRes.data || []) as GarageRow[];
 
-    // Latest price per zone (a zone can appear on multiple town rows).
+    // Zone prices: one row per zone.
     const latest = new Map<string, { p93: number; p95: number }>();
     for (const z of (zonesRes.data || []) as Omit<ZonePriceRow, 'garage_count'>[]) {
       const key = z.price_zone?.trim().toLowerCase();

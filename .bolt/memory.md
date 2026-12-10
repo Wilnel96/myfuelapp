@@ -7,7 +7,7 @@
 - Core flow: client refuels at a garage → invoice generated → emailed to client.
 - Garage profiles store contact details including email address.
 - Supports bulk import of garages from Excel (e.g. TotalEnergies), mapped to spreadsheet column headings.
-- Fuel pricing is zone-driven: each garage has a "Price Zone" in its info section and inherits its zone's fuel prices.
+- Fuel pricing is zone-driven: each garage has a "Price Zone" and inherits its zone's fuel prices.
 
 ## Brand personality & voice
 
@@ -17,21 +17,22 @@
 
 - Global design instructions live in `.bolt/prompt` (beautiful, production-worthy, Tailwind + Lucide React, JSX).
 - Garage list/table with status indicators (e.g. "pending" badge) for unreviewed imports.
-- Fuel Price Update screen lists garages lacking a Price Zone by name, surfacing gaps needing attention.
+- Fuel Price Update screen lists zones with prices, garage counts per zone, and garages lacking a Price Zone.
 
 ## Decisions, constraints & rationale
 
-- **Zone-based pricing (implemented):** Zone table stores fuel prices (ULP-93, ULP-95) in cents per litre (e.g. 2195 = R21.95). Garages are priced via a routine that applies their zone's prices; garages without a completed Price Zone get zero prices.
-- Price Zone Data Import expects two extra price columns per zone row; import completion automatically applies zone prices to all garages. An "Apply Zone Prices to All Garages" button exists on the Fuel Price Update screen.
-- Old Excel-upload price update method was replaced by the zone-driven approach — garages can only get prices from their zone.
+- **Zone-based pricing (implemented):** Prices live in a dedicated zone-price table keyed only on zone. Zone import is exactly three columns: `price_zone`, `ulp93`, `ulp95` (cents per litre; 2195 = R21.95). Town/Magisterial District/Province columns were removed per user request.
+- Importing zone data automatically prices all garages from their Price Zone; garages without a completed Price Zone get zero prices. "Apply Zone Prices to All Garages" button exists on the Fuel Price Update screen.
+- Old Excel-upload price update method replaced by zone-driven approach — garages can only get prices from their zone.
+- A "Download CSV template" button on the import screen provides the three-column format.
 - Invoices delivered as PDF attachments via email; sending supports configurable frequency (at least "instant").
-- Spreadsheet import populates names/contact details only; other fields blank. Imported garages get status "pending" and default password "123456".
+- Garage spreadsheet import populates names/contact details only; imported garages get status "pending" and default password "123456".
 - Garage email addresses may be missing from profiles.
 
 ## Open questions & assumptions
 
 - TotalEnergies spreadsheet not yet attached; garage import not run.
-- Zone data must be re-imported in the new format (with price columns) after publishing.
+- Zone data must be re-imported in the new three-column format (any prior town-based imports won't carry over).
 - Should garages receive the full PDF invoice or only a short notice?
 - Should garage copy apply to all frequencies or only "instant"?
 - Assumption: garages without an email are skipped; client still receives their invoice.
