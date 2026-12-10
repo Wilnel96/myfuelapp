@@ -8,6 +8,8 @@ interface ZoneRow {
   magisterial_district: string;
   province: string;
   price_zone: string;
+  ulp93_price: number;
+  ulp95_price: number;
 }
 
 interface ParseResult {
@@ -29,6 +31,11 @@ function parseCSV(text: string): ParseResult {
   const distCol = colIdx(['magisterial district', 'magisterial_district', 'district', 'mag district', 'mag. district']);
   const provCol = colIdx(['province', 'prov']);
   const zoneCol = colIdx(['price zone', 'price_zone', 'zone', 'dmre zone', 'dmre zone code', 'zone code']);
+  const p93Col = colIdx(['ulp93', 'ulp93_price', 'ulp 93', '93', 'ulp93 (cents/l)', 'ulp93 price', 'ulp-93']);
+  const p95Col = colIdx(['ulp95', 'ulp95_price', 'ulp 95', '95', 'ulp95 (cents/l)', 'ulp95 price', 'ulp-95']);
+
+  if (p93Col < 0) errors.push('Missing column: ulp93 (zone ULP-93 price in cents/litre)');
+  if (p95Col < 0) errors.push('Missing column: ulp95 (zone ULP-95 price in cents/litre)');
 
   if (townCol < 0) errors.push('Missing column: town (or "town/area", "area")');
   if (distCol < 0) errors.push('Missing column: magisterial_district (or "district", "mag district")');
@@ -44,7 +51,21 @@ function parseCSV(text: string): ParseResult {
     const zone = cols[zoneCol] ?? '';
     if (!town && !district) continue;
     if (!zone) { errors.push(`Row ${i + 1}: missing zone code`); continue; }
-    rows.push({ town, magisterial_district: district, province, price_zone: zone });
+    // Zone prices are entered in cents per litre; convert to Rands.
+    const p93cents = parseFloat((cols[p93Col] ?? '').replace(/[^0-9.]/g, ''));
+    const p95cents = parseFloat((cols[p95Col] ?? '').replace(/[^0-9.]/g, ''));
+    if (isNaN(p93cents) || isNaN(p95cents)) {
+      errors.push(`Row ${i + 1}: missing or invalid ULP-93/ULP-95 price`);
+      continue;
+    }
+    rows.push({
+      town,
+      magisterial_district: district,
+      province,
+      price_zone: zone,
+      ulp93_price: p93cents / 100,
+      ulp95_price: p95cents / 100,
+    });
   }
 
   return { rows, errors };
@@ -61,6 +82,7 @@ export default function PriceZoneImport({ onBack }: Props) {
   const [importing, setImporting] = useState(false);
   const [imported, setImported] = useState<number | null>(null);
   const [importError, setImportError] = useState('');
+  const [garagesUpdated, setGaragesUpdated] = useState<number | null>(null);
   const [currentCount, setCurrentCount] = useState<number | null>(null);
   const [loadingCount, setLoadingCount] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -109,7 +131,13 @@ export default function PriceZoneImport({ onBack }: Props) {
         if (error) throw error;
         totalInserted += batch.length;
       }
+
+      // Push the imported zone prices onto every garage (zero when no zone).
+      const { data: garagesUpdated, error: applyErr } = await supabase.rpc('apply_zone_prices_to_garages');
+      if (applyErr) throw applyErr;
+
       setImported(totalInserted);
+      setGaragesUpdated(garagesUpdated ?? 0);
       setPreview(null);
       setCsvText('');
       loadCount();
@@ -127,7 +155,7 @@ export default function PriceZoneImport({ onBack }: Props) {
   };
 
   const downloadTemplate = () => {
-    const csv = 'town,magisterial_district,province,price_zone\nAshton,Montagu,Western Cape,3\nCape Town,Cape Town,Western Cape,1\n';
+    const csv = 'town,magisterial_district,province,price_zone,ulp93,ulp95\nAshton,Montagu,Western Cape,05A,2150,2230\nCape Town,Cape Town,Western Cape,01A,2195,2330\n';
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -216,8 +244,11 @@ export default function PriceZoneImport({ onBack }: Props) {
         <p className="text-xs text-gray-500">
           Required columns: <code className="bg-gray-100 px-1 rounded">town</code>,{' '}
           <code className="bg-gray-100 px-1 rounded">magisterial_district</code>,{' '}
-          <code className="bg-gray-100 px-1 rounded">price_zone</code>. Province is optional.
-          Column names are flexible (e.g. "Mag District", "Zone Code" are also accepted).
+          <code className="bg-gray-100 px-1 rounded">price_zone</code>,{' '}
+          <code className="bg-gray-100 px-1 rounded">ulp93</code>,{' '}
+          <code className="bg-gray-100 px-1 rounded">ulp95</code> (zone prices in cents per litre).
+          Province is optional. Column names are flexible (e.g. "Mag District", "Zone Code").
+          After import, every garage is priced from its zone; garages without a zone get zero.
         </p>
 
         {/* File upload */}
@@ -243,7 +274,7 @@ export default function PriceZoneImport({ onBack }: Props) {
         <textarea
           value={csvText}
           onChange={e => setCsvText(e.target.value)}
-          placeholder={'town,magisterial_district,province,price_zone\nAshton,Montagu,Western Cape,3\nCape Town,Cape Town,Western Cape,1'}
+          placeholder={'town,magisterial_district,province,price_zone,ulp93,ulp95\nAshton,Montagu,Western Cape,05A,2150,2230\nCape Town,Cape Town,Western Cape,01A,2195,2330'}
           rows={8}
           className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-y"
         />
@@ -293,6 +324,8 @@ export default function PriceZoneImport({ onBack }: Props) {
                   <th className="text-left px-3 py-2 font-semibold text-gray-600 border-b">Magisterial District</th>
                   <th className="text-left px-3 py-2 font-semibold text-gray-600 border-b">Province</th>
                   <th className="text-left px-3 py-2 font-semibold text-gray-600 border-b">Zone</th>
+                  <th className="text-left px-3 py-2 font-semibold text-gray-600 border-b">ULP-93 (c/L)</th>
+                  <th className="text-left px-3 py-2 font-semibold text-gray-600 border-b">ULP-95 (c/L)</th>
                 </tr>
               </thead>
               <tbody>
@@ -302,11 +335,13 @@ export default function PriceZoneImport({ onBack }: Props) {
                     <td className="px-3 py-1.5 text-gray-600">{r.magisterial_district}</td>
                     <td className="px-3 py-1.5 text-gray-500 text-xs">{r.province}</td>
                     <td className="px-3 py-1.5 font-mono font-semibold text-blue-700">{r.price_zone}</td>
+                    <td className="px-3 py-1.5 text-right">{(r.ulp93_price * 100).toFixed(0)}</td>
+                    <td className="px-3 py-1.5 text-right">{(r.ulp95_price * 100).toFixed(0)}</td>
                   </tr>
                 ))}
                 {preview.length > 200 && (
                   <tr>
-                    <td colSpan={4} className="px-3 py-2 text-center text-xs text-gray-500">
+                    <td colSpan={6} className="px-3 py-2 text-center text-xs text-gray-500">
                       ... and {preview.length - 200} more rows
                     </td>
                   </tr>
@@ -329,7 +364,10 @@ export default function PriceZoneImport({ onBack }: Props) {
           <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
           <div>
             <p className="font-medium text-green-800">Import successful</p>
-            <p className="text-sm text-green-700">{imported} zone records saved to database. The price zone lookup will now use your official data.</p>
+            <p className="text-sm text-green-700">
+              {imported} zone records saved with their fuel prices. {garagesUpdated ?? 0} garage
+              {(garagesUpdated ?? 0) !== 1 ? 's' : ''} updated from their price zone — garages without a completed Price Zone were set to zero.
+            </p>
           </div>
         </div>
       )}
@@ -340,8 +378,8 @@ export default function PriceZoneImport({ onBack }: Props) {
         <ol className="list-decimal list-inside space-y-1 text-blue-700">
           <li>Download the current "Petroleum Products Pricing" schedule from the DMRE website (dmr.gov.za)</li>
           <li>Open the spreadsheet/PDF — it lists every magisterial district with its zone code (e.g. 5A, 69C)</li>
-          <li>Copy the relevant columns into a CSV with headers: <code className="bg-blue-100 px-1 rounded">town, magisterial_district, province, price_zone</code></li>
-          <li>Paste or upload it here and click Import</li>
+          <li>Copy the relevant columns into a CSV with headers: <code className="bg-blue-100 px-1 rounded">town, magisterial_district, province, price_zone, ulp93, ulp95</code> (prices in cents per litre)</li>
+          <li>Paste or upload it here and click Import — garages are priced from their zone automatically</li>
         </ol>
         <p className="text-blue-600 text-xs mt-2">
           Existing records are updated (upsert) — you can re-import at any time when zones change.
