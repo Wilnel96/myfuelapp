@@ -14,6 +14,7 @@ interface OtherOfferings {
   takeaways?: boolean;
   branded_takeaways?: { enabled: boolean; name: string };
   specialty_offering?: { enabled: boolean; name: string };
+  loyalty_program?: { enabled: boolean; name: string };
   lpg_gas?: boolean;
   paraffin?: boolean;
   other?: { enabled: boolean; name: string };
@@ -855,6 +856,49 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
                             other_offerings: {
                               ...formData.other_offerings,
                               branded_takeaways: {
+                                enabled: true,
+                                name: e.target.value
+                              }
+                            }
+                          });
+                        }}
+                        className="w-full ml-7 border border-gray-300 rounded px-3 py-1.5 text-sm"
+                      />
+                    )}
+                  </div>
+
+                  {/* Loyalty Program */}
+                  <div className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                    <div className="flex items-center gap-3 mb-2">
+                      <input
+                        type="checkbox"
+                        checked={formData.other_offerings?.loyalty_program?.enabled || false}
+                        onChange={(e) => {
+                          setFormData({
+                            ...formData,
+                            other_offerings: {
+                              ...formData.other_offerings,
+                              loyalty_program: e.target.checked
+                                ? { enabled: true, name: formData.other_offerings?.loyalty_program?.name || '' }
+                                : undefined
+                            }
+                          });
+                        }}
+                        className="w-4 h-4"
+                      />
+                      <span className="text-sm font-medium text-gray-700">Loyalty Program</span>
+                    </div>
+                    {formData.other_offerings?.loyalty_program?.enabled && (
+                      <input
+                        type="text"
+                        placeholder="Enter loyalty program name (e.g. eBucks, Smart Shopper)"
+                        value={formData.other_offerings.loyalty_program.name}
+                        onChange={(e) => {
+                          setFormData({
+                            ...formData,
+                            other_offerings: {
+                              ...formData.other_offerings,
+                              loyalty_program: {
                                 enabled: true,
                                 name: e.target.value
                               }

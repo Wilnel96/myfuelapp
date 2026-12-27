@@ -11,6 +11,7 @@ interface OtherOfferings {
   takeaways?: boolean;
   branded_takeaways?: { enabled: boolean; name: string };
   specialty_offering?: { enabled: boolean; name: string };
+  loyalty_program?: { enabled: boolean; name: string };
   lpg_gas?: boolean;
   paraffin?: boolean;
   other?: { enabled: boolean; name: string };
@@ -91,6 +92,7 @@ export default function GaragesDirectory() {
             (offerings.branded_convenience_store?.enabled && offerings.branded_convenience_store.name.toLowerCase().includes(term)) ||
             (offerings.branded_takeaways?.enabled && offerings.branded_takeaways.name.toLowerCase().includes(term)) ||
             (offerings.specialty_offering?.enabled && offerings.specialty_offering.name.toLowerCase().includes(term)) ||
+          (offerings.loyalty_program?.enabled && offerings.loyalty_program.name.toLowerCase().includes(term)) ||
             (offerings.other?.enabled && offerings.other.name.toLowerCase().includes(term)) ||
             (offerings.convenience_shop && 'convenience'.includes(term)) ||
             (offerings.takeaways && 'takeaway'.includes(term)) ||
@@ -318,6 +320,12 @@ export default function GaragesDirectory() {
                           <div className="flex items-center gap-2 text-gray-700">
                             <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
                             <span className="text-sm">Specialty Offering: {garage.other_offerings.specialty_offering.name}</span>
+                          </div>
+                        )}
+                        {garage.other_offerings.loyalty_program?.enabled && (
+                          <div className="flex items-center gap-2 text-gray-700">
+                            <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                            <span className="text-sm">Loyalty Program: {garage.other_offerings.loyalty_program.name}</span>
                           </div>
                         )}
                         {garage.other_offerings.lpg_gas && (

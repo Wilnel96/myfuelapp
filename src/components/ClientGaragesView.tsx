@@ -11,6 +11,7 @@ interface OtherOfferings {
   takeaways?: boolean;
   branded_takeaways?: { enabled: boolean; name: string };
   specialty_offering?: { enabled: boolean; name: string };
+  loyalty_program?: { enabled: boolean; name: string };
   lpg_gas?: boolean;
   paraffin?: boolean;
   other?: { enabled: boolean; name: string };
@@ -75,6 +76,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
       takeaways: 'Takeaways',
       branded_takeaways: 'Branded Takeaways',
       specialty_offering: 'Specialty Offering',
+      loyalty_program: 'Loyalty Program',
       lpg_gas: 'LPG Gas',
       paraffin: 'Paraffin',
       other: 'Other'
@@ -93,6 +95,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
       'takeaways',
       'branded_takeaways',
       'specialty_offering',
+      'loyalty_program',
       'lpg_gas',
       'paraffin',
       'other'
@@ -525,6 +528,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
               <option value="takeaways">Takeaways</option>
               <option value="branded_takeaways">Branded Takeaways</option>
               <option value="specialty_offering">Specialty Offering</option>
+              <option value="loyalty_program">Loyalty Program</option>
               <option value="lpg_gas">LPG Gas</option>
               <option value="paraffin">Paraffin</option>
               <option value="other">Other</option>
