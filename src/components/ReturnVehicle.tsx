@@ -49,6 +49,12 @@ export default function ReturnVehicle({ organizationId, driverId, onBack, drawnV
   const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [kmDriven, setKmDriven] = useState<number | null>(null);
   const [drawnTrailer, setDrawnTrailer] = useState<Trailer | null>(null);
+  const nowLocal = () => {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 16);
+  };
+  const [returnDateTime, setReturnDateTime] = useState(nowLocal);
 
   useEffect(() => {
     loadVehicles();
@@ -233,6 +239,20 @@ export default function ReturnVehicle({ organizationId, driverId, onBack, drawnV
 
     const returnOdometer = parseInt(odometerReading);
 
+    const chosenReturnTime = new Date(returnDateTime);
+    if (isNaN(chosenReturnTime.getTime())) {
+      setError('Please provide a valid return date and time.');
+      return;
+    }
+    if (chosenReturnTime.getTime() > Date.now()) {
+      setError('The return date and time cannot be in the future.');
+      return;
+    }
+    if (chosenReturnTime.getTime() < new Date(drawTransaction.created_at).getTime()) {
+      setError('The return date and time cannot be before the vehicle was drawn.');
+      return;
+    }
+
     setError('');
     setLoading(true);
 
@@ -248,6 +268,7 @@ export default function ReturnVehicle({ organizationId, driverId, onBack, drawnV
           location: location ? `${location.lat},${location.lng}` : 'Unknown',
           related_transaction_id: drawTransaction.id,
           notes: notes.trim() || null,
+          created_at: chosenReturnTime.toISOString(),
         })
         .select()
         .single();
@@ -257,8 +278,7 @@ export default function ReturnVehicle({ organizationId, driverId, onBack, drawnV
       const kmDrivenValue = returnOdometer - drawTransaction.odometer_reading;
 
       const drawTime = new Date(drawTransaction.created_at);
-      const returnTime = new Date();
-      const hoursElapsed = (returnTime.getTime() - drawTime.getTime()) / (1000 * 60 * 60);
+      const hoursElapsed = (chosenReturnTime.getTime() - drawTime.getTime()) / (1000 * 60 * 60);
 
       let shouldLogException = false;
       let exceptionDescription = '';
@@ -326,6 +346,7 @@ export default function ReturnVehicle({ organizationId, driverId, onBack, drawnV
     setDrawTransaction(null);
     setOdometerReading('');
     setNotes('');
+    setReturnDateTime(nowLocal());
     setSuccess(false);
     setKmDriven(null);
     setDrawnTrailer(null);
@@ -535,6 +556,21 @@ export default function ReturnVehicle({ organizationId, driverId, onBack, drawnV
                   )}
                 </>
               )}
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Return Date &amp; Time
+                <span className="text-gray-500 font-normal ml-1">(defaults to now — change if the vehicle was returned earlier)</span>
+              </label>
+              <input
+                type="datetime-local"
+                value={returnDateTime}
+                max={nowLocal()}
+                onChange={(e) => setReturnDateTime(e.target.value)}
+                className="w-full border-2 border-gray-300 rounded-lg px-4 py-4 text-base bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                style={{ fontSize: '16px', minHeight: '50px' }}
+              />
             </div>
 
             <div className="mb-6">
