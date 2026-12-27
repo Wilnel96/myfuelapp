@@ -22,6 +22,7 @@ const TYPE_LABELS: Record<string, string> = {
   not_returned_by_previous_driver: "Vehicle not returned by previous driver",
   service_overdue: "Vehicle overdue for service",
   fuel_price_override: "Fuel price changed by driver",
+  draw_datetime_changed: "Vehicle draw date/time changed by driver",
 };
 
 const humanize = (value: string) =>

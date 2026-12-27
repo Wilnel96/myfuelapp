@@ -68,6 +68,12 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
   const [pendingTrailer, setPendingTrailer] = useState<Trailer | null>(null);
   const [serviceOverdueWarning, setServiceOverdueWarning] = useState(false);
   const [serviceOverdueInfo, setServiceOverdueInfo] = useState<{ lastServiceKm: number; nextServiceKm: number; lastServiceDate: string | null } | null>(null);
+  const nowLocal = () => {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 16);
+  };
+  const [drawDateTime, setDrawDateTime] = useState(nowLocal);
 
   useEffect(() => {
     loadVehicles();
@@ -713,7 +719,35 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
     setError('');
     setLoading(true);
 
+    const chosenDrawTime = new Date(drawDateTime);
+    if (isNaN(chosenDrawTime.getTime())) {
+      setError('Please provide a valid draw date and time.');
+      setLoading(false);
+      return;
+    }
+    if (chosenDrawTime.getTime() > Date.now()) {
+      setError('The draw date and time cannot be in the future.');
+      setLoading(false);
+      return;
+    }
+
     try {
+      // The draw cannot be dated before the vehicle's most recent return
+      const { data: lastReturnForVehicle } = await supabase
+        .from('vehicle_transactions')
+        .select('created_at')
+        .eq('vehicle_id', selectedVehicle.id)
+        .eq('transaction_type', 'return')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (lastReturnForVehicle && chosenDrawTime.getTime() < new Date(lastReturnForVehicle.created_at).getTime()) {
+        setError(`The draw date and time cannot be before the vehicle's last return (${new Date(lastReturnForVehicle.created_at).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}).`);
+        setLoading(false);
+        return;
+      }
+
       if (logUnreturnedException && previousDriverInfo) {
         const { error: closeError } = await supabase.rpc('close_unreturned_vehicle_draw', {
           p_vehicle_id: selectedVehicle.id,
@@ -737,11 +771,35 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
           location: location ? `${location.lat},${location.lng}` : 'Unknown',
           trip_description: tripDescription.trim() || null,
           trailer_id: selectedTrailer?.id || null,
+          created_at: chosenDrawTime.toISOString(),
         })
         .select()
         .single();
 
       if (insertError) throw insertError;
+
+      // Exception: the draw was recorded with a date/time other than now (driver backfilled it)
+      if (Math.abs(Date.now() - chosenDrawTime.getTime()) > 60000) {
+        const delayHours = ((Date.now() - chosenDrawTime.getTime()) / (1000 * 60 * 60)).toFixed(1);
+        const chosenDisplay = chosenDrawTime.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const nowDisplay = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const { error: drawDateExceptionError } = await supabase
+          .from('vehicle_exceptions')
+          .insert({
+            vehicle_id: selectedVehicle.id,
+            driver_id: driverId,
+            organization_id: organizationId,
+            exception_type: 'draw_datetime_changed',
+            description: `Driver recorded the vehicle draw with a changed date/time for ${selectedVehicle.registration_number}. Entered draw time: ${chosenDisplay} (${delayHours} hours before it was recorded). System time at capture: ${nowDisplay}. Odometer recorded: ${parseInt(odometerReading).toLocaleString()} km.`,
+            expected_value: `Draw recorded at system time: ${nowDisplay}`,
+            actual_value: `Draw recorded as: ${chosenDisplay}`,
+            transaction_id: transaction.id,
+            resolved: false,
+          });
+        if (drawDateExceptionError) {
+          console.error('Failed to log draw date/time exception:', drawDateExceptionError);
+        }
+      }
 
       if (logOdometerException && expectedOdometer !== null) {
         console.log('Attempting to log odometer exception:', {
@@ -968,6 +1026,7 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
     setOdometerReading('');
     setExpectedOdometer(null);
     setIsFirstDraw(false);
+    setDrawDateTime(nowLocal());
     setOdometerMismatch(false);
     setLicenseWarning(false);
     setPrdpWarning(false);
@@ -1286,6 +1345,24 @@ export default function DrawVehicle({ organizationId, driverId, onBack }: DrawVe
                 </div>
               </div>
             )}
+
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Draw Date &amp; Time
+                <span className="text-gray-500 font-normal ml-1">(defaults to now — change if the vehicle was drawn earlier)</span>
+              </label>
+              <input
+                type="datetime-local"
+                value={drawDateTime}
+                max={nowLocal()}
+                onChange={(e) => setDrawDateTime(e.target.value)}
+                className="w-full border-2 border-gray-300 rounded-lg px-4 py-4 text-base bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                style={{ fontSize: '16px', minHeight: '50px' }}
+              />
+              <p className="text-xs text-amber-700 mt-2">
+                If you change this from the current date and time, an exception report will be logged and emailed for review.
+              </p>
+            </div>
 
             <div className="mb-6">
               <div className="flex items-center justify-between mb-1">
