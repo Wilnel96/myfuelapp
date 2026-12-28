@@ -2,24 +2,14 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, MapPin, Phone, Mail, ChevronDown, ChevronUp, Fuel, Navigation, Wrench, User, Smartphone } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { getFuelTypeDisplayName, sortFuelTypes } from '../lib/fuelTypes';
+import GarageOfferingsDisplay from './GarageOfferingsDisplay';
+import { GarageOfferings, hasOfferings, searchOfferings } from '../lib/garageOfferings';
 
 // Only non-sensitive garage columns: passwords and banking details are never read by the app.
 const GARAGE_DIRECTORY_COLUMNS =
   'id, organization_id, name, address_line_1, address_line_2, city, province, postal_code, country, ' +
   'latitude, longitude, email_address, phone_number, contact_persons, fuel_brand, fuel_types, fuel_prices, ' +
   'other_offerings, garage_capabilities, price_zone, vat_number, status';
-
-interface OtherOfferings {
-  convenience_shop?: boolean;
-  branded_convenience_store?: { enabled: boolean; name: string };
-  takeaways?: boolean;
-  branded_takeaways?: { enabled: boolean; name: string };
-  specialty_offering?: { enabled: boolean; name: string };
-  loyalty_program?: { enabled: boolean; name: string };
-  lpg_gas?: boolean;
-  paraffin?: boolean;
-  other?: { enabled: boolean; name: string };
-}
 
 interface ContactPerson {
   name: string;
@@ -45,7 +35,7 @@ interface Garage {
   fuel_types: string[];
   fuel_prices: Record<string, number>;
   fuel_brand?: string;
-  other_offerings?: OtherOfferings;
+  other_offerings?: GarageOfferings;
   contact_persons?: ContactPerson[];
   latitude?: number;
   longitude?: number;
@@ -184,17 +174,8 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
 
       let offeringsMatch = false;
       if (garage.other_offerings) {
-        const offerings = garage.other_offerings;
-        offeringsMatch =
-          (offerings.branded_convenience_store?.enabled && offerings.branded_convenience_store.name.toLowerCase().includes(term)) ||
-          (offerings.branded_takeaways?.enabled && offerings.branded_takeaways.name.toLowerCase().includes(term)) ||
-          (offerings.specialty_offering?.enabled && offerings.specialty_offering.name.toLowerCase().includes(term)) ||
-          (offerings.loyalty_program?.enabled && offerings.loyalty_program.name.toLowerCase().includes(term)) ||
-          (offerings.other?.enabled && offerings.other.name.toLowerCase().includes(term)) ||
-          (offerings.convenience_shop && 'convenience'.includes(term)) ||
-          (offerings.takeaways && 'takeaway'.includes(term)) ||
-          (offerings.lpg_gas && 'lpg'.includes(term)) ||
-          (offerings.paraffin && 'paraffin'.includes(term));
+        const offerings = garage.other_offerings as GarageOfferings;
+        offeringsMatch = searchOfferings(offerings, term);
       }
 
       return nameMatch || cityMatch || provinceMatch || brandMatch || offeringsMatch;
@@ -447,67 +428,14 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
                         </div>
                       )}
 
-                      {garage.other_offerings && Object.keys(garage.other_offerings).length > 0 && (
+                      {hasOfferings(garage.other_offerings as GarageOfferings | undefined) && (
                         <div className="mt-4 pt-3 border-t border-gray-200">
                           <div className="flex items-center gap-2 mb-2">
                             <Wrench className="w-4 h-4 text-gray-700" />
                             <p className="text-sm font-medium text-gray-700">Other Offerings</p>
                           </div>
-                          <div className="ml-6 space-y-2">
-                            {garage.other_offerings.convenience_shop && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>Convenience Shop</span>
-                              </div>
-                            )}
-                            {garage.other_offerings.branded_convenience_store?.enabled && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>Branded Convenience Store: {garage.other_offerings.branded_convenience_store.name}</span>
-                              </div>
-                            )}
-                            {garage.other_offerings.takeaways && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>Takeaways</span>
-                              </div>
-                            )}
-                            {garage.other_offerings.branded_takeaways?.enabled && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>Branded Takeaways: {garage.other_offerings.branded_takeaways.name}</span>
-                              </div>
-                            )}
-                            {garage.other_offerings.specialty_offering?.enabled && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>Specialty Offering: {garage.other_offerings.specialty_offering.name}</span>
-                              </div>
-                            )}
-                            {garage.other_offerings.loyalty_program?.enabled && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>Loyalty Program: {garage.other_offerings.loyalty_program.name}</span>
-                              </div>
-                            )}
-                            {garage.other_offerings.lpg_gas && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>LPG Gas</span>
-                              </div>
-                            )}
-                            {garage.other_offerings.paraffin && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>Paraffin</span>
-                              </div>
-                            )}
-                            {garage.other_offerings.other?.enabled && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
-                                <span>Other: {garage.other_offerings.other.name}</span>
-                              </div>
-                            )}
+                          <div className="ml-6">
+                            <GarageOfferingsDisplay offerings={garage.other_offerings as GarageOfferings | undefined} />
                           </div>
                         </div>
                       )}

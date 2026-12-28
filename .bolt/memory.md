@@ -10,7 +10,11 @@
 - Fuel pricing is zone-driven: each garage has a "Price Zone" and inherits its zone's fuel prices.
 - Drivers log refuel purchases and may override the fuel price; overrides are tracked as exceptions.
 - Vehicles are drawn and returned by drivers; draw/return date-times and usage are recorded and checked.
-- Garages have an "Other Offerings" feature (flexible JSONB list, no schema change needed per offering) — now includes "Loyalty Program" (checkbox + program name, e.g. eBucks, Smart Shopper), reflecting that oil companies run inhouse or partner loyalty programs.
+- Garages have an "Other Offerings" feature stored as flexible JSONB (no schema change per change), restructured into four grouped headings:
+  - **Food & Beverages:** Convenience Shop, Branded Convenience Store, Takeaways, Branded Takeaways, Bakery, Coffee Bean to Cup, plus Specialty Offerings (tick + enter count, items listed under the heading).
+  - **Toilet Facilities:** Free Toilets, Disability Facilities, Baby Change Facilities.
+  - **Other Facilities:** ATM, Carwash, LPG Gas Exchange, Paraffin, Other (count + list).
+  - **Loyalty:** program list with name, "How it works" link (e.g. TotalEnergies Club card site) for explanation/registration, and a short description (e.g. bus drivers get R30 free shop spend). Garage-specific loyalty expansion deferred.
 
 ## Brand personality & voice
 
@@ -19,10 +23,13 @@
 ## Visual design & UX direction
 
 - Global design instructions live in `.bolt/prompt` (beautiful, production-worthy, Tailwind + Lucide React, JSX).
+- Offerings now render as four grouped headings in editors (garage portal, admin Garage Management) and all three directories (client, desktop, driver mobile). Loyalty entries show clickable "How it works" links plus description text.
+- Count-based offering items (Specialty/Other/Loyalty) display entered items beneath their heading.
+- Client directory supports filtering and search by offering names, including loyalty program names (e.g. "eBucks", "bakery", "ATM").
 - Garage list/table with status indicators (e.g. "pending" badge) for unreviewed imports.
 - Fuel Price Update screen lists zones with prices, garage counts per zone, and garages lacking a Price Zone.
-- Draw Vehicle and Return Vehicle screens include editable Date & Time fields defaulting to now.
-- Offerings appear as checkbox + name input in editors (garage portal, admin Garage Management); displayed with labels in client garage directory/details, desktop garages directory, and driver mobile garage directory; client directory supports filtering and search by loyalty program name.
+- Draw/Return Vehicle screens include editable Date & Time fields defaulting to now.
+- Shared offerings module, shared editor, and shared display helpers used across all five screens; old-format saved offerings still render.
 
 ## Decisions, constraints & rationale
 
@@ -34,7 +41,7 @@
 - Exception reports email as PDF to the vehicle's Driver user, falling back to the main user; trigger fires for every new exception row.
 - **Editable return date (implemented):** Defaults to now, driver-settable; validation: no future dates, not before draw date. Usage checks use the chosen time; feeds reports/statements.
 - **Editable draw date (implemented):** Defaults to now, for backdated capture. Validation: no future dates; cannot predate the vehicle's last return (blocked with message). Changing it away from "now" logs a "Vehicle draw date/time changed by driver" exception and emails the PDF report via standard routing.
-- **Loyalty Program offering (implemented):** Added to the Other Offerings model as checkbox + free-text program name across garage portal editor, admin garage form, and all three directory displays. No DB migration — offerings stored as flexible JSON field. Directory filter and search cover program names.
+- **Grouped offerings restructure (implemented):** Replaced flat loyalty-only checkbox model with the four grouped headings via a shared offerings module/editor/display helpers, rewired across all five screens. No DB migration (JSONB storage). Loyalty implemented as structured list (name + link + description) rather than just a count, since the link enables "how it works / register" — deviated from user's "enter the number" for Loyalty with explanation. Old-format offerings still display. Build passed.
 
 ## Open questions & assumptions
 
@@ -44,4 +51,6 @@
 - Should garage copy apply to all frequencies or only "instant"?
 - Assumption: garages without an email are skipped; client still receives their invoice.
 - Awaiting user confirmation before implementing garage as second invoice recipient.
-- Loyalty programs only appear in directories once garages fill in the program name on their profile; user may want pre-population of known oil-company programs later.
+- Loyalty links need real URLs from garages (e.g. TotalEnergies Club site); user to supply or garages to fill in.
+- Garage-specific loyalty programs to be expanded later for programming purposes; system currently supports link + description only.
+- Whether "count + list" entries need per-item free-text capture or just displayed lists is implied by current implementation; confirm if granular item editing is wanted.

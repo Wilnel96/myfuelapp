@@ -4,28 +4,8 @@ import { GARAGE_COLUMNS } from '../lib/garageColumns';
 import { supabase } from '../lib/supabase';
 import { getFuelTypeDisplayName, sortFuelTypes } from '../lib/fuelTypes';
 import { Store, Search, MapPin, Phone, Mail, AlertCircle, ArrowLeft } from 'lucide-react';
-
-interface OtherOfferings {
-  convenience_shop?: boolean;
-  branded_convenience_store?: { enabled: boolean; name: string };
-  takeaways?: boolean;
-  branded_takeaways?: { enabled: boolean; name: string };
-  specialty_offering?: { enabled: boolean; name: string };
-  loyalty_program?: { enabled: boolean; name: string };
-  lpg_gas?: boolean;
-  paraffin?: boolean;
-  other?: { enabled: boolean; name: string };
-}
-
-interface ContactPerson {
-  name: string;
-  surname: string;
-  email: string;
-  phone: string;
-  mobile_phone: string;
-  password: string;
-  is_primary: boolean;
-}
+import GarageOfferingsDisplay from './GarageOfferingsDisplay';
+import { GarageOfferings, hasOfferings, offeringIsActive, searchOfferings } from '../lib/garageOfferings';
 
 interface Garage {
   id: string;
@@ -48,7 +28,7 @@ interface Garage {
   fuel_types?: string[];
   fuel_prices?: Record<string, number>;
   fuel_brand?: string;
-  other_offerings?: OtherOfferings;
+  other_offerings?: GarageOfferings;
   created_at: string;
   local_account_number?: string;
   local_monthly_spend_limit?: number;
@@ -68,53 +48,6 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
   const [searchTerm, setSearchTerm] = useState('');
   const [fuelTypeFilter, setFuelTypeFilter] = useState('');
   const [serviceFilter, setServiceFilter] = useState('');
-
-  const formatOfferingName = (key: string): string => {
-    const nameMap: Record<string, string> = {
-      convenience_shop: 'Convenience Shop',
-      branded_convenience_store: 'Branded Convenience Store',
-      takeaways: 'Takeaways',
-      branded_takeaways: 'Branded Takeaways',
-      specialty_offering: 'Specialty Offering',
-      loyalty_program: 'Loyalty Program',
-      lpg_gas: 'LPG Gas',
-      paraffin: 'Paraffin',
-      other: 'Other'
-    };
-    return nameMap[key] || key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  };
-
-  const getOfferingsToDisplay = (offerings?: OtherOfferings): Array<{ label: string; detail?: string }> => {
-    if (!offerings) return [];
-
-    const result: Array<{ label: string; detail?: string }> = [];
-
-    const orderedKeys = [
-      'convenience_shop',
-      'branded_convenience_store',
-      'takeaways',
-      'branded_takeaways',
-      'specialty_offering',
-      'loyalty_program',
-      'lpg_gas',
-      'paraffin',
-      'other'
-    ];
-
-    orderedKeys.forEach((key) => {
-      const value = offerings[key as keyof OtherOfferings];
-      if (typeof value === 'boolean' && value) {
-        result.push({ label: formatOfferingName(key) });
-      } else if (typeof value === 'object' && value.enabled) {
-        result.push({
-          label: formatOfferingName(key),
-          detail: value.name
-        });
-      }
-    });
-
-    return result;
-  };
 
   useEffect(() => {
     loadGarages();
@@ -140,6 +73,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
           (garage.address_line_2 && garage.address_line_2.toLowerCase().includes(term)) ||
           (garage.city && garage.city.toLowerCase().includes(term)) ||
           (garage.province && garage.province.toLowerCase().includes(term)) ||
+          searchOfferings(garage.other_offerings, term) ||
           contactMatch
         );
       });
@@ -153,18 +87,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
 
     if (serviceFilter) {
       filtered = filtered.filter((garage) => {
-        if (!garage.other_offerings) return false;
-
-        const offerings = garage.other_offerings;
-        const value = offerings[serviceFilter as keyof OtherOfferings];
-
-        if (typeof value === 'boolean') {
-          return value === true;
-        }
-        if (typeof value === 'object' && value !== null) {
-          return value.enabled === true;
-        }
-        return false;
+        return offeringIsActive(garage.other_offerings, serviceFilter);
       });
     }
 
@@ -329,27 +252,12 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
             </div>
           )}
 
-          {(() => {
-            const offeringsToDisplay = getOfferingsToDisplay(selectedGarage.other_offerings);
-            return offeringsToDisplay.length > 0 && (
-              <div className="mb-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Other Services & Offerings</h3>
-                <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-                  {offeringsToDisplay.map((offering, index) => (
-                    <div key={index} className="flex flex-col gap-1 px-4 py-3 bg-green-50 rounded-lg border border-green-200">
-                      <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0"></div>
-                        <span className="text-sm font-medium text-green-900">{offering.label}</span>
-                      </div>
-                      {offering.detail && (
-                        <span className="text-xs text-green-700 ml-4 italic">{offering.detail}</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })()}
+          {hasOfferings(selectedGarage.other_offerings) && (
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">Other Services &amp; Offerings</h3>
+              <GarageOfferingsDisplay offerings={selectedGarage.other_offerings} />
+            </div>
+          )}
 
           <div className="space-y-6">
             <div>
@@ -527,11 +435,18 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
               <option value="branded_convenience_store">Branded Convenience Store</option>
               <option value="takeaways">Takeaways</option>
               <option value="branded_takeaways">Branded Takeaways</option>
-              <option value="specialty_offering">Specialty Offering</option>
-              <option value="loyalty_program">Loyalty Program</option>
-              <option value="lpg_gas">LPG Gas</option>
+              <option value="bakery">Bakery</option>
+              <option value="coffee_bean_to_cup">Coffee Bean to Cup</option>
+              <option value="specialty_offerings">Specialty Offerings</option>
+              <option value="free_toilets">Free Toilets</option>
+              <option value="disability_facilities">Disability Facilities</option>
+              <option value="baby_change_facilities">Baby Change Facilities</option>
+              <option value="atm">ATM</option>
+              <option value="carwash">Carwash</option>
+              <option value="lpg_gas_exchange">LPG Gas Exchange</option>
               <option value="paraffin">Paraffin</option>
-              <option value="other">Other</option>
+              <option value="other_facilities">Other Facilities</option>
+              <option value="loyalty_programs">Loyalty</option>
             </select>
           </div>
         </div>

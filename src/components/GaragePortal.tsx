@@ -7,6 +7,8 @@ import { Store, LogOut, Save, MapPin, AlertCircle, X, Plus, Trash2, Building2, U
 import GarageContactManagement from './GarageContactManagement';
 import GarageLocalAccounts from './GarageLocalAccounts';
 import GarageClientIntakeForm from './GarageClientIntakeForm';
+import GarageOfferingsEditor from './GarageOfferingsEditor';
+import { GarageOfferings } from '../lib/garageOfferings';
 
 interface GaragePortalProps {
   garageId: string;
@@ -1018,252 +1020,19 @@ export default function GaragePortal({ garageId, garageName, garageEmail, garage
             </p>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <input
-                  type="checkbox"
-                  checked={otherOfferings?.convenience_shop || false}
-                  onChange={(e) => {
-                    setOtherOfferings({
-                      ...otherOfferings,
-                      convenience_shop: e.target.checked
-                    });
-                  }}
-                  className="w-4 h-4"
-                />
-                <span className="text-sm font-medium text-gray-700">Convenience Shop</span>
-              </div>
-
-              <div className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <div className="flex items-center gap-3 mb-2">
-                  <input
-                    type="checkbox"
-                    checked={otherOfferings?.branded_convenience_store?.enabled || false}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        branded_convenience_store: e.target.checked
-                          ? { enabled: true, name: otherOfferings?.branded_convenience_store?.name || '' }
-                          : undefined
-                      });
-                    }}
-                    className="w-4 h-4"
-                  />
-                  <span className="text-sm font-medium text-gray-700">Branded Convenience Store</span>
-                </div>
-                {otherOfferings?.branded_convenience_store?.enabled && (
-                  <input
-                    type="text"
-                    placeholder="Enter brand name"
-                    value={otherOfferings.branded_convenience_store.name}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        branded_convenience_store: {
-                          enabled: true,
-                          name: e.target.value
-                        }
-                      });
-                    }}
-                    className="w-full ml-7 border border-gray-300 rounded px-3 py-1.5 text-sm"
-                  />
-                )}
-              </div>
-
-              <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <input
-                  type="checkbox"
-                  checked={otherOfferings?.takeaways || false}
-                  onChange={(e) => {
-                    setOtherOfferings({
-                      ...otherOfferings,
-                      takeaways: e.target.checked
-                    });
-                  }}
-                  className="w-4 h-4"
-                />
-                <span className="text-sm font-medium text-gray-700">Takeaways</span>
-              </div>
-
-              <div className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <div className="flex items-center gap-3 mb-2">
-                  <input
-                    type="checkbox"
-                    checked={otherOfferings?.branded_takeaways?.enabled || false}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        branded_takeaways: e.target.checked
-                          ? { enabled: true, name: otherOfferings?.branded_takeaways?.name || '' }
-                          : undefined
-                      });
-                    }}
-                    className="w-4 h-4"
-                  />
-                  <span className="text-sm font-medium text-gray-700">Branded Takeaways</span>
-                </div>
-                {otherOfferings?.branded_takeaways?.enabled && (
-                  <input
-                    type="text"
-                    placeholder="Enter brand name"
-                    value={otherOfferings.branded_takeaways.name}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        branded_takeaways: {
-                          enabled: true,
-                          name: e.target.value
-                        }
-                      });
-                    }}
-                    className="w-full ml-7 border border-gray-300 rounded px-3 py-1.5 text-sm"
-                  />
-                )}
-              </div>
-
-              <div className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <div className="flex items-center gap-3 mb-2">
-                  <input
-                    type="checkbox"
-                    checked={otherOfferings?.loyalty_program?.enabled || false}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        loyalty_program: e.target.checked
-                          ? { enabled: true, name: otherOfferings?.loyalty_program?.name || '' }
-                          : undefined
-                      });
-                    }}
-                    className="w-4 h-4"
-                  />
-                  <span className="text-sm font-medium text-gray-700">Loyalty Program</span>
-                </div>
-                {otherOfferings?.loyalty_program?.enabled && (
-                  <input
-                    type="text"
-                    placeholder="Enter loyalty program name (e.g. eBucks, Smart Shopper)"
-                    value={otherOfferings.loyalty_program.name}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        loyalty_program: {
-                          enabled: true,
-                          name: e.target.value
-                        }
-                      });
-                    }}
-                    className="w-full ml-7 border border-gray-300 rounded px-3 py-1.5 text-sm"
-                  />
-                )}
-              </div>
-
-              <div className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <div className="flex items-center gap-3 mb-2">
-                  <input
-                    type="checkbox"
-                    checked={otherOfferings?.specialty_offering?.enabled || false}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        specialty_offering: e.target.checked
-                          ? { enabled: true, name: otherOfferings?.specialty_offering?.name || '' }
-                          : undefined
-                      });
-                    }}
-                    className="w-4 h-4"
-                  />
-                  <span className="text-sm font-medium text-gray-700">Specialty Offering</span>
-                </div>
-                {otherOfferings?.specialty_offering?.enabled && (
-                  <input
-                    type="text"
-                    placeholder="Describe specialty offering"
-                    value={otherOfferings.specialty_offering.name}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        specialty_offering: {
-                          enabled: true,
-                          name: e.target.value
-                        }
-                      });
-                    }}
-                    className="w-full ml-7 border border-gray-300 rounded px-3 py-1.5 text-sm"
-                  />
-                )}
-              </div>
-
-              <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <input
-                  type="checkbox"
-                  checked={otherOfferings?.lpg_gas || false}
-                  onChange={(e) => {
-                    setOtherOfferings({
-                      ...otherOfferings,
-                      lpg_gas: e.target.checked
-                    });
-                  }}
-                  className="w-4 h-4"
-                />
-                <span className="text-sm font-medium text-gray-700">LPG Gas</span>
-              </div>
-
-              <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <input
-                  type="checkbox"
-                  checked={otherOfferings?.paraffin || false}
-                  onChange={(e) => {
-                    setOtherOfferings({
-                      ...otherOfferings,
-                      paraffin: e.target.checked
-                    });
-                  }}
-                  className="w-4 h-4"
-                />
-                <span className="text-sm font-medium text-gray-700">Paraffin</span>
-              </div>
-
-              <div className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
-                <div className="flex items-center gap-3 mb-2">
-                  <input
-                    type="checkbox"
-                    checked={otherOfferings?.other?.enabled || false}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        other: e.target.checked
-                          ? { enabled: true, name: otherOfferings?.other?.name || '' }
-                          : undefined
-                      });
-                    }}
-                    className="w-4 h-4"
-                  />
-                  <span className="text-sm font-medium text-gray-700">Other</span>
-                </div>
-                {otherOfferings?.other?.enabled && (
-                  <input
-                    type="text"
-                    placeholder="Describe other offering"
-                    value={otherOfferings.other.name}
-                    onChange={(e) => {
-                      setOtherOfferings({
-                        ...otherOfferings,
-                        other: {
-                          enabled: true,
-                          name: e.target.value
-                        }
-                      });
-                    }}
-                    className="w-full ml-7 border border-gray-300 rounded px-3 py-1.5 text-sm"
-                  />
-                )}
-              </div>
+              <GarageOfferingsEditor
+                offerings={otherOfferings as GarageOfferings}
+                onChange={(next) => setOtherOfferings(next)}
+              />
             </div>
 
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
               <p className="text-blue-900 text-sm font-medium">Guidelines:</p>
               <ul className="text-blue-800 text-sm mt-2 space-y-1 list-disc list-inside">
-                <li>Select all services and products you offer</li>
+                <li>Select all services and products you offer, under each heading</li>
                 <li>For branded items, provide the brand name</li>
+                <li>For Specialty Offerings, Other Facilities and Loyalty, enter how many you offer and list them</li>
+                <li>For each loyalty program, add the program name and a link to how it works / how to register</li>
                 <li>These offerings are visible to all users</li>
                 <li>Click "Save Changes" at the bottom to apply your updates</li>
               </ul>
