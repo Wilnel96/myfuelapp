@@ -23,6 +23,7 @@ interface Garage {
   address_line_1: string;
   address_line_2?: string;
   city?: string;
+  magisterial_district?: string;
   province?: string;
   postal_code?: string;
   contact_person: string;
@@ -63,6 +64,7 @@ export default function GaragesDirectory() {
         const addressMatch = garage.address_line_1.toLowerCase().includes(term);
         const address2Match = garage.address_line_2 && garage.address_line_2.toLowerCase().includes(term);
         const cityMatch = garage.city && garage.city.toLowerCase().includes(term);
+        const districtMatch = garage.magisterial_district && garage.magisterial_district.toLowerCase().includes(term);
         const provinceMatch = garage.province && garage.province.toLowerCase().includes(term);
 
         const contactMatch = garage.contact_person?.toLowerCase().includes(term) ||
@@ -84,7 +86,7 @@ export default function GaragesDirectory() {
             (offerings.takeaways && 'takeaway'.includes(term));
         }
 
-        return nameMatch || addressMatch || address2Match || cityMatch || provinceMatch || contactMatch || brandMatch || offeringsMatch;
+        return nameMatch || addressMatch || address2Match || cityMatch || districtMatch || provinceMatch || contactMatch || brandMatch || offeringsMatch;
       });
       setFilteredGarages(filtered);
     } else {
@@ -180,6 +182,7 @@ export default function GaragesDirectory() {
                       garage.address_line_1,
                       garage.address_line_2,
                       garage.city,
+                      garage.magisterial_district,
                       garage.province,
                       garage.postal_code,
                       'South Africa'
@@ -195,6 +198,7 @@ export default function GaragesDirectory() {
                       garage.address_line_1,
                       garage.address_line_2,
                       garage.city,
+                      garage.magisterial_district,
                       garage.province,
                       garage.postal_code
                     ].filter(field => field && field.trim() !== '').join(', ')}

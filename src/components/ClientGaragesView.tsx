@@ -7,12 +7,21 @@ import { Store, Search, MapPin, Phone, Mail, AlertCircle, ArrowLeft } from 'luci
 import GarageOfferingsDisplay from './GarageOfferingsDisplay';
 import { GarageOfferings, hasOfferings, offeringIsActive, searchOfferings } from '../lib/garageOfferings';
 
+interface ContactPerson {
+  name?: string;
+  surname?: string;
+  email?: string;
+  phone?: string;
+  mobile_phone?: string;
+}
+
 interface Garage {
   id: string;
   name: string;
   address_line_1: string;
   address_line_2?: string;
   city?: string;
+  magisterial_district?: string;
   province?: string;
   postal_code?: string;
   contact_person: string;
@@ -72,6 +81,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
           garage.address_line_1?.toLowerCase().includes(term) ||
           (garage.address_line_2 && garage.address_line_2.toLowerCase().includes(term)) ||
           (garage.city && garage.city.toLowerCase().includes(term)) ||
+          (garage.magisterial_district && garage.magisterial_district.toLowerCase().includes(term)) ||
           (garage.province && garage.province.toLowerCase().includes(term)) ||
           searchOfferings(garage.other_offerings, term) ||
           contactMatch
@@ -189,6 +199,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
                     selectedGarage.address_line_1,
                     selectedGarage.address_line_2,
                     selectedGarage.city,
+                    selectedGarage.magisterial_district,
                     selectedGarage.province,
                     selectedGarage.postal_code,
                     'South Africa'
@@ -204,6 +215,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
                     selectedGarage.address_line_1,
                     selectedGarage.address_line_2,
                     selectedGarage.city,
+                    selectedGarage.magisterial_district,
                     selectedGarage.province,
                     selectedGarage.postal_code
                   ].filter(field => field && field.trim() !== '').join(', ')}
@@ -513,7 +525,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
                   <div className="flex items-center gap-1 text-gray-600 text-sm mt-1">
                     <MapPin className="w-4 h-4 flex-shrink-0" />
                     <span className="truncate">
-                      {[garage.address_line_1, garage.address_line_2, garage.city, garage.postal_code].filter(field => field && field.trim() !== '').join(', ')}
+                      {[garage.address_line_1, garage.address_line_2, garage.city, garage.magisterial_district, garage.postal_code].filter(field => field && field.trim() !== '').join(', ')}
                     </span>
                   </div>
                   <div className="flex items-center gap-4 text-sm text-gray-600 mt-2">

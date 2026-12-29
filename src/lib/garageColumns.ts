@@ -8,6 +8,7 @@ export const GARAGE_COLUMNS_STRING = [
   'address_line_1',
   'address_line_2',
   'city',
+  'magisterial_district',
   'province',
   'postal_code',
   'country',

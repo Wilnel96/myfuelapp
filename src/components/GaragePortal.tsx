@@ -47,6 +47,7 @@ interface GarageData {
   address_line_1: string;
   address_line_2?: string;
   city?: string;
+  magisterial_district?: string;
   province?: string;
   postal_code?: string;
   latitude?: number;
@@ -83,6 +84,7 @@ export default function GaragePortal({ garageId, garageName, garageEmail, garage
     address_line_1: '',
     address_line_2: '',
     city: '',
+    magisterial_district: '',
     province: '',
     postal_code: '',
     latitude: '',
@@ -129,6 +131,7 @@ export default function GaragePortal({ garageId, garageName, garageEmail, garage
         address_line_2: garageData.address_line_2 || '',
         city: garageData.city || '',
         province: garageData.province || '',
+        magisterial_district: garageData.magisterial_district || '',
         postal_code: garageData.postal_code || '',
         latitude: garageData.latitude?.toString() || '',
         longitude: garageData.longitude?.toString() || '',
@@ -156,6 +159,7 @@ export default function GaragePortal({ garageId, garageName, garageEmail, garage
         address_line_2: editedGarageInfo.address_line_2.trim(),
         city: editedGarageInfo.city.trim(),
         province: editedGarageInfo.province,
+        magisterial_district: editedGarageInfo.magisterial_district.trim(),
         postal_code: editedGarageInfo.postal_code.trim(),
         phone_number: editedGarageInfo.phone_number.trim(),
         email_address: editedGarageInfo.email_address.trim(),
@@ -232,6 +236,7 @@ export default function GaragePortal({ garageId, garageName, garageEmail, garage
         updateData.address_line_2 = editedGarageInfo.address_line_2.trim();
         updateData.city = editedGarageInfo.city.trim();
         updateData.province = editedGarageInfo.province;
+        updateData.magisterial_district = editedGarageInfo.magisterial_district.trim();
         updateData.postal_code = editedGarageInfo.postal_code.trim();
         updateData.phone_number = editedGarageInfo.phone_number.trim();
         updateData.email_address = editedGarageInfo.email_address.trim();
@@ -596,6 +601,19 @@ export default function GaragePortal({ garageId, garageName, garageEmail, garage
                   onChange={(e) => setEditedGarageInfo({ ...editedGarageInfo, city: e.target.value })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Magisterial District
+                </label>
+                <input
+                  type="text"
+                  value={editedGarageInfo.magisterial_district}
+                  onChange={(e) => setEditedGarageInfo({ ...editedGarageInfo, magisterial_district: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="e.g., Worcester"
                 />
               </div>
 

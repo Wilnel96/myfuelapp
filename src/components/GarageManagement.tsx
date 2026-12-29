@@ -38,6 +38,7 @@ interface Garage {
   address_line_1: string;
   address_line_2?: string;
   city: string;
+  magisterial_district?: string;
   province?: string;
   postal_code?: string;
   contact_persons: ContactPerson[];
@@ -243,6 +244,7 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
     address_line_1: '',
     address_line_2: '',
     city: '',
+    magisterial_district: '',
     province: '',
     postal_code: '',
     contact_persons: [] as ContactPerson[],
@@ -305,6 +307,7 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
           garage.address_line_1?.toLowerCase().includes(term) ||
           garage.address_line_2?.toLowerCase().includes(term) ||
           garage.city?.toLowerCase().includes(term) ||
+          garage.magisterial_district?.toLowerCase().includes(term) ||
           garage.province?.toLowerCase().includes(term) ||
           garage.postal_code?.toLowerCase().includes(term) ||
           garage.bank_name?.toLowerCase().includes(term) ||
@@ -426,6 +429,7 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
       address_line_1: garage.address_line_1,
       address_line_2: garage.address_line_2 || '',
       city: garage.city,
+      magisterial_district: garage.magisterial_district || '',
       province: garage.province || '',
       postal_code: garage.postal_code || '',
       contact_persons: garage.contact_persons || [],
@@ -470,6 +474,7 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
       address_line_1: '',
       address_line_2: '',
       city: '',
+      magisterial_district: '',
       province: '',
       postal_code: '',
       contact_persons: [],
@@ -779,7 +784,7 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
                         City <span className="text-red-500">*</span>
@@ -791,6 +796,17 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
                         className="w-full border border-gray-300 rounded-lg px-4 py-2"
                         placeholder="City"
                         required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Magisterial District</label>
+                      <input
+                        type="text"
+                        value={formData.magisterial_district}
+                        onChange={(e) => setFormData({ ...formData, magisterial_district: e.target.value })}
+                        className="w-full border border-gray-300 rounded-lg px-4 py-2"
+                        placeholder="e.g., Worcester"
                       />
                     </div>
 

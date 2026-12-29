@@ -7,7 +7,7 @@ import { GarageOfferings, hasOfferings, searchOfferings } from '../lib/garageOff
 
 // Only non-sensitive garage columns: passwords and banking details are never read by the app.
 const GARAGE_DIRECTORY_COLUMNS =
-  'id, organization_id, name, address_line_1, address_line_2, city, province, postal_code, country, ' +
+  'id, organization_id, name, address_line_1, address_line_2, city, magisterial_district, province, postal_code, country, ' +
   'latitude, longitude, email_address, phone_number, contact_persons, fuel_brand, fuel_types, fuel_prices, ' +
   'other_offerings, garage_capabilities, price_zone, vat_number, status';
 
@@ -26,6 +26,7 @@ interface Garage {
   address_line_1: string;
   address_line_2?: string;
   city: string;
+  magisterial_district?: string;
   province: string;
   postal_code: string;
   contact_phone: string;
@@ -169,6 +170,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
 
       const nameMatch = garage.name.toLowerCase().includes(term);
       const cityMatch = garage.city.toLowerCase().includes(term);
+      const districtMatch = (garage.magisterial_district || '').toLowerCase().includes(term);
       const provinceMatch = garage.province.toLowerCase().includes(term);
       const brandMatch = (garage.fuel_brand || '').toLowerCase().includes(term);
 
@@ -178,7 +180,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
         offeringsMatch = searchOfferings(offerings, term);
       }
 
-      return nameMatch || cityMatch || provinceMatch || brandMatch || offeringsMatch;
+      return nameMatch || cityMatch || districtMatch || provinceMatch || brandMatch || offeringsMatch;
     })
     .map(garage => {
       if (userLocation && garage.latitude && garage.longitude) {
@@ -317,7 +319,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
                       )}
                       <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
                         <MapPin className="w-4 h-4 flex-shrink-0" />
-                        <p>{garage.city}, {garage.province}</p>
+                        <p>{[garage.city, garage.magisterial_district, garage.province].filter(Boolean).join(', ')}</p>
                       </div>
 
                       {garage.distance !== undefined && (
@@ -377,7 +379,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
                         <div>
                           <p>{garage.address_line_1}</p>
                           {garage.address_line_2 && <p>{garage.address_line_2}</p>}
-                          <p>{garage.city}, {garage.province} {garage.postal_code}</p>
+                          <p>{[garage.city, garage.magisterial_district, garage.province, garage.postal_code].filter(Boolean).join(', ')}</p>
                         </div>
                       </div>
 
