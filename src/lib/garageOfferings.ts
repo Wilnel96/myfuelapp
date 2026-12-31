@@ -55,7 +55,8 @@ export interface OfferingGroup {
 const safeLink = (url?: string): string | undefined => {
   if (!url) return undefined;
   const trimmed = url.trim();
-  return /^https?:\/\//i.test(trimmed) ? trimmed : undefined;
+  if (!trimmed) return undefined;
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 };
 
 const countedListRows = (list?: CountedList): OfferingRow[] => {
