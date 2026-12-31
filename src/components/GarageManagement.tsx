@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { friendlyError } from '../lib/errors';
 import { GARAGE_COLUMNS } from '../lib/garageColumns';
+import { fetchAllGarages } from '../lib/cachedQueries';
 import { Store, Plus, CreditCard as Edit2, Trash2, X, Search, MapPin, Phone, Mail, Smartphone, ArrowLeft, Download } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import GarageContactManagement from './GarageContactManagement';
@@ -332,12 +333,13 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
   }, [showForm, editingGarage, formData]);
 
   const loadGarages = async () => {
-    const { data } = await supabase
-      .from('garages')
-      .select(GARAGE_COLUMNS)
-      .order('name');
-
-    if (data) setGarages(data as unknown as Garage[]);
+    try {
+      const data = await fetchAllGarages(GARAGE_COLUMNS);
+      setGarages(data as unknown as Garage[]);
+    } catch (error: any) {
+      console.error('Error loading garages:', error);
+      alert(friendlyError(error));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
