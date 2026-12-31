@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { friendlyError } from '../lib/errors';
 import { GARAGE_COLUMNS } from '../lib/garageColumns';
 import { supabase } from '../lib/supabase';
+import { fetchAllGarages } from '../lib/cachedQueries';
 import { getFuelTypeDisplayName, sortFuelTypes } from '../lib/fuelTypes';
 import { Store, Search, MapPin, Phone, Mail, AlertCircle, ArrowLeft } from 'lucide-react';
 import GarageOfferingsDisplay from './GarageOfferingsDisplay';
@@ -133,13 +134,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
 
       const garageIds = garageAccounts?.map(account => account.garage_id) || [];
 
-      const { data, error: fetchError } = await supabase
-        .from('garages')
-        .select(GARAGE_COLUMNS)
-        .eq('status', 'active')
-        .order('name');
-
-      if (fetchError) throw fetchError;
+      const data = await fetchAllGarages(GARAGE_COLUMNS, (q) => q.eq('status', 'active'));
 
       const garagesWithAccountInfo = ((data || []) as unknown as Garage[]).map(garage => {
         const accountInfo = garageAccounts?.find(acc => acc.garage_id === garage.id);

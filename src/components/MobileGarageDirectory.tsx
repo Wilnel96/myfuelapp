@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ArrowLeft, MapPin, Phone, Mail, ChevronDown, ChevronUp, Fuel, Navigation, Wrench, User, Smartphone } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { fetchAllGarages } from '../lib/cachedQueries';
 import { getFuelTypeDisplayName, sortFuelTypes } from '../lib/fuelTypes';
 import GarageOfferingsDisplay from './GarageOfferingsDisplay';
 import { GarageOfferings, hasOfferings, searchOfferings } from '../lib/garageOfferings';
@@ -69,11 +70,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
     if (organizationId) {
       // For drivers: show all garages, mark which ones have accounts
       const [garagesResult, accountsResult] = await Promise.all([
-        supabase
-          .from('garages')
-          .select(GARAGE_DIRECTORY_COLUMNS)
-          .eq('status', 'active')
-          .order('name'),
+        fetchAllGarages(GARAGE_DIRECTORY_COLUMNS, (q) => q.eq('status', 'active')),
         supabase
           .from('organization_garage_accounts')
           .select('garage_id')
@@ -81,9 +78,9 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
           .eq('is_active', true)
       ]);
 
-      if (garagesResult.data) {
+      if (garagesResult) {
         const accountGarageIds = accountsResult.data?.map(acc => acc.garage_id) || [];
-        const allGarages = garagesResult.data.map(garage => ({
+        const allGarages = garagesResult.map(garage => ({
           ...garage,
           hasAccount: accountGarageIds.includes(garage.id)
         }));
@@ -91,11 +88,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
       }
     } else {
       // For non-drivers: show all active garages
-      const { data: garagesData } = await supabase
-        .from('garages')
-        .select(GARAGE_DIRECTORY_COLUMNS)
-        .eq('status', 'active')
-        .order('name');
+      const garagesData = await fetchAllGarages(GARAGE_DIRECTORY_COLUMNS, (q) => q.eq('status', 'active'));
 
       if (garagesData) {
         setGarages(garagesData);

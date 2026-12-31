@@ -54,6 +54,36 @@ export async function getCachedOrganizations(userId: string, options: CachedQuer
   return organizations;
 }
 
+// The Data API returns at most 1000 rows per request, so garage listings page
+// through the table until fewer than a full page comes back.
+const GARAGE_PAGE_SIZE = 1000;
+
+type GarageQuery = ReturnType<typeof supabase.from> & any;
+
+export async function fetchAllGarages(
+  select: string,
+  applyFilters?: (query: GarageQuery) => GarageQuery
+) {
+  const all: any[] = [];
+  let from = 0;
+
+  for (;;) {
+    let query = supabase.from('garages').select(select) as GarageQuery;
+    if (applyFilters) query = applyFilters(query);
+
+    const { data, error } = await query
+      .order('name')
+      .range(from, from + GARAGE_PAGE_SIZE - 1);
+
+    if (error) throw error;
+
+    const rows = data || [];
+    all.push(...rows);
+    if (rows.length < GARAGE_PAGE_SIZE) return all;
+    from += GARAGE_PAGE_SIZE;
+  }
+}
+
 export async function getCachedGarages(options: CachedQueryOptions = {}) {
   const cacheKey = 'garages:active';
 
@@ -61,13 +91,10 @@ export async function getCachedGarages(options: CachedQueryOptions = {}) {
     return cache.get(cacheKey);
   }
 
-  const { data } = await supabase
-    .from('garages')
-    .select(GARAGE_COLUMNS)
-    .order('name');
+  const data = await fetchAllGarages(GARAGE_COLUMNS);
 
-  cache.set(cacheKey, data || [], options.ttl || 15 * 60 * 1000);
-  return data || [];
+  cache.set(cacheKey, data, options.ttl || 15 * 60 * 1000);
+  return data;
 }
 
 export async function getCachedVehicle(vehicleId: string, options: CachedQueryOptions = {}) {

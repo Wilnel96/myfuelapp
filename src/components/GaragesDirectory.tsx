@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { friendlyError } from '../lib/errors';
 import { GARAGE_COLUMNS } from '../lib/garageColumns';
-import { supabase } from '../lib/supabase';
+import { fetchAllGarages } from '../lib/cachedQueries';
 import { getFuelTypeDisplayName, sortFuelTypes } from '../lib/fuelTypes';
 import GarageOfferingsDisplay from './GarageOfferingsDisplay';
 import { GarageOfferings, hasOfferings, searchOfferings } from '../lib/garageOfferings';
@@ -80,10 +80,11 @@ export default function GaragesDirectory() {
         let offeringsMatch = false;
         if (garage.other_offerings) {
           const offerings = garage.other_offerings as GarageOfferings;
-          offeringsMatch =
+          offeringsMatch = Boolean(
             searchOfferings(offerings, term) ||
             (offerings.convenience_shop && 'convenience'.includes(term)) ||
-            (offerings.takeaways && 'takeaway'.includes(term));
+            (offerings.takeaways && 'takeaway'.includes(term))
+          );
         }
 
         return nameMatch || addressMatch || address2Match || cityMatch || districtMatch || provinceMatch || contactMatch || brandMatch || offeringsMatch;
@@ -97,12 +98,7 @@ export default function GaragesDirectory() {
   const loadGarages = async () => {
     try {
       setLoading(true);
-      const { data, error: fetchError } = await supabase
-        .from('garages')
-        .select(GARAGE_COLUMNS)
-        .order('name');
-
-      if (fetchError) throw fetchError;
+      const data = await fetchAllGarages(GARAGE_COLUMNS);
       const garages = (data || []) as unknown as Garage[];
       setGarages(garages);
       setFilteredGarages(garages);
