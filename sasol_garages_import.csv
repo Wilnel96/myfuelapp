@@ -1,0 +1,399 @@
+GARAGE NAME,ADDRESS LINE 1,ADDRESS LINE 2,CITY,POSTAL CODE,PROVINCE,LATITUDE,LONGITUDE,FUEL ZONE,MAGISTERIAL DISTRICT
+Sasol Butterworth,N2 Umtata St,,Butterworth,4960,Eastern Cape,-32.3306,28.1496,5A,Gcuwa (Butterworth)
+Sasol Abbotsford,10 Morris Rd,Abbotsford,East London,5241,Eastern Cape,-32.96229,27.91847,1A,East London
+Sasol Chisselhurst,Cnr Union Ave & Crewe Rd,Selborne,East London,5201,Eastern Cape,-32.9866,27.8947,1A,East London
+Sasol Buffelsfontein,1 Buffelsfontein Rd,Greenshields Park,Gqeberha,6070,Eastern Cape,-33.9884,25.5704,1A,Port Elizabeth (Gqeberha)
+Sasol Cape Road,Cnr Hawthorne Ave & Cape Rd,Framesby,Gqeberha,6045,Eastern Cape,-33.9455,25.5164,1A,Port Elizabeth (Gqeberha)
+Sasol Commercial Road,193 Commercial Rd,Sidwell,Gqeberha,6001,Eastern Cape,-33.91516,25.5858,1A,Port Elizabeth (Gqeberha)
+Sasol Disa Road,92 Pickering St,Newton Park,Gqeberha,6045,Eastern Cape,-33.9437,25.5532,1A,Port Elizabeth (Gqeberha)
+Sasol Figtree,"William Moffett Expy, Figtree Retail Park",Springfield,Gqeberha,6070,Eastern Cape,-33.9804,25.5529,1A,Port Elizabeth (Gqeberha)
+Sasol Motherwell,Cnr Nzunga St & Dibanisa Rd,Motherwell,Gqeberha,6211,Eastern Cape,-33.82426,25.60428,1A,Port Elizabeth (Gqeberha)
+Sasol Stanford Road,Cnr Standford Rd & Drew St,Korsten,Gqeberha,6020,Eastern Cape,-33.93046,25.5769,1A,Port Elizabeth (Gqeberha)
+Sasol Summerstrand,Cnr Strandfontein Rd & 2nd Ave,Summerstrand,Gqeberha,6001,Eastern Cape,-33.99121,25.64742,1A,Port Elizabeth (Gqeberha)
+Sasol Walker Drive,Cnr Walker Dr & Kabega Rd,Kamma Ridge,Gqeberha,6025,Eastern Cape,-33.9574,25.5043,1A,Port Elizabeth (Gqeberha)
+Sasol Fairways Lusikisiki,R61,,Lusikisiki,4820,Eastern Cape,-31.35906,29.5582,10B,Lusikisiki (Port St Johns)
+Sasol Lusikisiki,129 Main St,,Lusikisiki,4820,Eastern Cape,-31.3655,29.5735,10B,Lusikisiki (Port St Johns)
+Sasol Mdantsane,Qumza Hwy,,Mdantsane,5219,Eastern Cape,-32.9356,27.7384,1A,Mdantsane
+Sasol Potsdam,Qumza Hwy,,Mdantsane,5219,Eastern Cape,-32.92592,27.7038,1A,Mdantsane
+Sasol ECDC,Cnr Sutherland & Chatham St,,Mthatha,5100,Eastern Cape,-31.5889,28.7933,6A,Umtata (Mthatha)
+Sasol Owen Dam,Nelson Mandela Dr,,Mthatha,5100,Eastern Cape,-31.59556,28.7519,6A,Umtata (Mthatha)
+Sasol Sutherland,Cnr Sutherland & Sisson St,Fort Gale,Mthatha,5100,Eastern Cape,-31.58054,28.76703,6A,Umtata (Mthatha)
+Sasol Engcobo,Cnr R61 & Cala St,,Ngcobo,5050,Eastern Cape,-31.6752,28.00174,57A,Engcobo
+Sasol Queenstown,2 Cathcart Rd,Sandringham,Queenstown,5319,Eastern Cape,-31.8998,26.8797,5A,Queenstown (Komani)
+Sasol Bethlehem,8 Eeufees St,,Bethlehem,9701,Free State,-28.23343,28.31726,7C,Bethlehem
+Sasol First Avenue,Cnr 1st Ave & St George St,Willows,Bloemfontein,9301,Free State,-29.11854,26.2112,11C,Bloemfontein
+Sasol Langenhoven Park,Cnr Jan Spies & Maretha Maartens St,Langenhoven Park,Bloemfontein,9301,Free State,-29.0945,26.16495,11C,Bloemfontein
+Sasol Mapikela North,1157 Dr Belcher Rd,Heidedal,Bloemfontein,9301,Free State,-29.12785,26.2341,11C,Bloemfontein
+Sasol Moshoeshoe,10987 Moshoeshoe St,Rocklands,Bloemfontein,9323,Free State,-29.1676,26.2369,11C,Bloemfontein
+Sasol Technikon,Cnr Park Rd & President Boshof St,Willows,Bloemfontein,9301,Free State,-29.12231,26.2123,11C,Bloemfontein
+Sasol Ficksburg,1 Industrial Rd,,Ficksburg,9730,Free State,-28.8546,27.8793,8C,Ficksburg
+Sasol Frankfort,99 JJ Hadebe St,,Frankfort,9830,Free State,-27.2848,28.4952,8C,Frankfort
+Sasol Central Service Station,23 Piet Retief St,,Harrismith,9880,Free State,-28.27207,29.12586,6C,Harrismith
+Sasol Kroonstad,Cnr Du Toit & Van Zyl St,Noordhoek,Kroonstad,9499,Free State,-27.649,27.2309,9C,Kroonstad
+Sasol Reitz Street,29 Reitz St,,Kroonstad,9499,Free State,-27.66153,27.23635,9C,Kroonstad
+Sasol On Delver,15 Bree St,,Parys,9585,Free State,-26.90719,27.4463,9C,Parys
+Sasol Parys,48 Bree St,,Parys,9585,Free State,-26.9009,27.4529,9C,Parys
+Sasol Makwane IEC,Main St,Makwane,Phuthaditjhaba,9866,Free State,-28.52936,28.87887,7C,Witsieshoek
+Sasol Route 7,Mampoi Rd,,Phuthaditjhaba,9869,Free State,-28.53401,28.80292,7C,Witsieshoek
+Sasol Fonteine,Cnr J G Strijdom Rd & Prinsloo St,,Sasolburg,1947,Free State,-26.8031,27.8168,9C,Sasolburg
+Sasol One RCC,Cnr Eric Louw Rd & Lindley St,,Sasolburg,1947,Free State,-26.8172,27.83062,9C,Sasolburg
+Sasol Stop Net,Cnr Fichardt St & President Brand Rd,,Sasolburg,1947,Free State,-26.8187,27.82798,9C,Sasolburg
+Sasol Truck Stop,Cnr Pichler & Carl Bosch Rd,,Sasolburg,1947,Free State,-26.811,27.8427,9C,Sasolburg
+Sasol Vaal Toyota,1 Paardeberg Rd,Vaalpark,Sasolburg,1947,Free State,-26.7901,27.84277,9C,Sasolburg
+Sasol Vaalpark,1 Brandberg St,Vaalpark,Sasolburg,1947,Free State,-26.7742,27.8405,9C,Sasolburg
+Sasol N3,"N3, Farm Rooikraal 454",,Vrede,9835,Free State,-27.5514,28.84,8C,Vrede
+Sasol Power Road Filling Station,Cnr Jan Hofmeyer & Power Rd,Voorspoed,Welkom,9460,Free State,-27.98,26.7744,9C,Welkom
+Sasol Welkom,Cnr Jan Hofmeyer Rd & First St,Voorspoed,Welkom,9460,Free State,-27.9819,26.7619,9C,Welkom
+Sasol Station Square,"Daan De Wet Nel Dr, Station Square",Winternest,Akasia,0182,Gauteng,-25.6489,28.12841,9C,Wonderboom
+Sasol Theresa Park,Cnr Rachel De Beer & Waterbok St,Theresapark,Akasia,0182,Gauteng,-25.67675,28.14283,9C,Wonderboom
+Sasol Alberante Motors,37 Penzance St,New Redruth,Alberton,1449,Gauteng,-26.26847,28.1091,9C,Alberton
+Sasol Bosworth,99 Bosworth St,Alrode,Alberton,1451,Gauteng,-26.3235,28.1377,9C,Alberton
+Sasol Meyersdal,Cnr Nelson Mandela Ave & Seef Le Roux Ave,Meyersdal,Alberton,1448,Gauteng,-26.2894,28.0913,9C,Johannesburg
+Sasol Newmarket,Cnr Voortrekker & Glen Albyn St,Raceview,Alberton,1449,Gauteng,-26.2762,28.1231,9C,Alberton
+Sasol Randhart,Cnr Michelle Ave & Jochem van Bruggen St,Randhart,Alberton,1449,Gauteng,-26.287,28.10516,9C,Alberton
+Sasol Cloverdene,Cnr Putfontein & Cloverdene Rd,,Benoni,1501,Gauteng,-26.1571,28.3759,9C,Benoni
+Sasol McKenzie Park,Range View Rd,Mackenzie Park,Benoni,1501,Gauteng,-26.2046,28.32342,9C,Benoni
+Sasol Northmead,No 1 Fifth Ave,Northmead,Benoni,1501,Gauteng,-26.17482,28.33014,9C,Benoni
+Sasol Rynfield,Pretoria Rd,Rynfield,Benoni,1501,Gauteng,-26.1373,28.34899,9C,Benoni
+Sasol Atlas Road,254 Atlas Rd,Beyers Park,Boksburg,1459,Gauteng,-26.1816,28.2806,9C,Boksburg
+Sasol East Rand Mall,136 North Rand Rd,Jansen Park,Boksburg,1459,Gauteng,-26.1792,28.24091,9C,Boksburg
+Sasol Klippoortjie South,R554,Klippoortje,Boksburg,1459,Gauteng,-26.2864,28.2449,9C,Boksburg
+Sasol Lilianton,Cnr Main Reef Rd & Field Rd,Lilianton,Boksburg,1459,Gauteng,-26.198,28.2153,9C,Boksburg
+Sasol Parkdene,654 Rondebult Rd,Parkdene,Boksburg,1459,Gauteng,-26.2302,28.2482,9C,Boksburg
+Sasol Rietfontein,71 Rietfontein Rd,Boksburg West,Boksburg,1459,Gauteng,-26.1957,28.24265,9C,Boksburg
+Sasol Dalpark,"Heidelburg Rd, Stand 3050, Portion 1",Dalpark,Brakpan,1541,Gauteng,-26.24858,28.32064,9C,Brakpan
+Sasol Kenleaf,Cnr Afrikaner & Springs Rd,Dalpark,Brakpan,1541,Gauteng,-26.2577,28.3372,9C,Brakpan
+Sasol Rosehaven North,N4 Hwy,,Bronkhorstspruit,1020,Gauteng,-25.79745,28.56815,9C,Bronkhorstspruit
+Sasol Rosehaven South,N4 Hwy,,Bronkhorstspruit,1020,Gauteng,-25.79925,28.5686,9C,Bronkhorstspruit
+Sasol Carletonville,59 Dolomite Dr,,Carletonville,2499,Gauteng,-26.36791,27.3943,9C,Oberholzer (Carletonville)
+Sasol Khutsong,Sompane Dr,Khutsong,Carletonville,2499,Gauteng,-26.33306,27.3272,9C,Oberholzer (Carletonville)
+Sasol Amkor Road,Cnr Pretorius Ave & Amkor Rd,Lyttelton Manor,Centurion,0157,Gauteng,-25.8448,28.2087,9C,Pretoria
+Sasol Circle Centre,Cnr R55 & Theron St,"Monavoni, Ext 2",Centurion,0157,Gauteng,-25.8875,28.106,9C,Pretoria
+Sasol Hennops Park,Cnr Blackwood Rd & Klip St,Hennopspark,Centurion,0157,Gauteng,-25.8549,28.1683,9C,Pretoria
+Sasol Jean Avenue,118 Lyttelton Rd,,Centurion,0157,Gauteng,-25.8388,28.1812,9C,Pretoria
+Sasol Lyttelton Manor,Cnr Selbourne & Trichardt Rd,Lyttelton Manor,Centurion,0157,Gauteng,-25.8198,28.19532,9C,Pretoria
+Sasol Maraboe,Cnr Maraboe Ave & Hofsanger Rd,Rooihuiskraal,Centurion,0157,Gauteng,-25.8938,28.1542,9C,Pretoria
+Sasol R101,Old Johannesburg Rd (R101),Rooihuiskraal,Centurion,0157,Gauteng,-25.9016,28.1582,9C,Pretoria
+Sasol Rooihuiskraal,Cnr Hendrik Verwoerd Dr & Rooihuiskraal Rd,Rooihuiskraal North,Centurion,0157,Gauteng,-25.8707,28.13916,9C,Pretoria
+Sasol Duduza,Cnr Flamingo & Spaar St,Bluegum View,Duduza,1496,Gauteng,-26.38081,28.3885,9C,Nigel
+Sasol Ga-Rankuwa,"Lucas Mangope Rd, Unit 17, Erf 9740",,Ga-Rankuwa,0208,Gauteng,-25.574,27.99243,9C,Odi
+Sasol Excellence,Cnr Osborn & Van Dyk Rd,Klippoortjie AH,Germiston,1401,Gauteng,-26.2942,28.2109,9C,Germiston
+Sasol Lambton,17 Russel Rd,Lambton,Germiston,1401,Gauteng,-26.2398,28.16413,9C,Germiston
+Sasol Malvern,Cnr Healey & Geldenhuis St,Malvern East,Germiston,1401,Gauteng,-26.1986,28.1254,9C,Germiston
+Sasol North Reef,Cnr A G De Witt Dr & North Reef Rd,,Germiston,1401,Gauteng,-26.1682,28.1656,9C,Germiston
+Sasol Reef Service Inn,4 Voortrekker St,Elsburg,Germiston,1428,Gauteng,-26.24894,28.2021,9C,Germiston
+Sasol Riley Road,Cnr Riley & Harper Rd,Bedfordview,Germiston,2007,Gauteng,-26.1661,28.1455,9C,Germiston
+Sasol Simon Bekker,Cnr Simon Bekker & Lower Boksburg Rd,,Germiston,1400,Gauteng,-26.2131,28.1903,9C,Germiston
+Sasol Tunney Avenue,4 Barbara Rd,Tunney,Germiston,1401,Gauteng,-26.157,28.20014,9C,Germiston
+Sasol Van Buuren,27 Van Buuren Rd,Bedfordview,Germiston,2007,Gauteng,-26.188,28.1354,9C,Germiston
+Sasol Boschfontein,77 Schoeman St,,Heidelberg,1441,Gauteng,-26.5145,28.3564,9C,Heidelberg (Gauteng)
+Sasol Suikerbos Motors,33 Voortrekker St,,Heidelberg,1441,Gauteng,-26.4991,28.3573,9C,Heidelberg (Gauteng)
+Sasol Brodies Service Station,Cnr Ophir Rd & Cross St,Ophirton,Johannesburg,2091,Gauteng,-26.22353,28.027,9C,Johannesburg
+Sasol Crown Mines,7 Crownwood Rd,Crown,Johannesburg,2025,Gauteng,-26.21943,28.00702,9C,Johannesburg
+Sasol Diepsloot,"R511, Erf 117","Tanganani, Diepsloot",Johannesburg,2189,Gauteng,-25.93552,28.0205,9C,Randburg
+Sasol Houghton,Cnr Louis Botha Ave & Fir St,Houghton Estate,Johannesburg,2198,Gauteng,-26.174,28.0673,9C,Johannesburg
+Sasol Minty's Amalgam,Cnr Industrial Rd & Bessemer St,Amalgam,Johannesburg,2092,Gauteng,-26.21233,28.0011,9C,Johannesburg
+Sasol Minty's Bree Street,80 Bree St,Newtown,Johannesburg,2001,Gauteng,-26.2027,28.0274,9C,Johannesburg
+Sasol Newlands,130 Main Rd,Newlands,Johannesburg,2092,Gauteng,-26.1759,27.9669,9C,Johannesburg
+Sasol Riverlea,Cnr Nasrec Rd & Dunlin Dr,Riverlea,Johannesburg,2093,Gauteng,-26.2156,27.9856,9C,Johannesburg
+Sasol Rosebank,"19 Keys Ave, Trumpet Building",Rosebank,Johannesburg,2196,Gauteng,-26.1437,28.03614,9C,Johannesburg
+Sasol Rosettenville,Cnr Geranium & Diagonal St,Rosettenville,Johannesburg,2190,Gauteng,-26.24334,28.05627,9C,Johannesburg
+Sasol Sebenzile,Cnr Forbes & Vincent St,Meadowlands West,Johannesburg,1852,Gauteng,-26.2221,27.88952,9C,Johannesburg
+Sasol Swartgoud,Cnr Swartgoud st & Columbine Ave,Suideroord,Johannesburg,2091,Gauteng,-26.27233,28.03023,9C,Johannesburg
+Sasol Gold Reef,1153 Northern Parkway,Ormonde,Johannesburg South,2091,Gauteng,-26.23892,28.00876,9C,Johannesburg
+Sasol Gold Service Station,411 Northern Parkway Rd,Ormonde,Johannesburg South,2091,Gauteng,-26.23741,28.011,9C,Johannesburg
+Sasol Ormonde View,Cnr Nasrec & Randshow Rd,Ormonde View,Johannesburg South,2091,Gauteng,-26.2473,27.98502,9C,Johannesburg
+Sasol Raceway,136 Turfclub St,Turffontein,Johannesburg South,2190,Gauteng,-26.2406,28.0404,9C,Johannesburg
+Sasol Vickers Road,159 North Rd,Rewlatch,Johannesburg South,2197,Gauteng,-26.2401,28.0789,9C,Johannesburg
+Sasol Maqelepo,Masakhane St,Tshongweni,Katlehong,1431,Gauteng,-26.3055,28.1596,9C,Alberton
+Sasol Moleleki,Cnr Venus Dr & Mampai St,Moleleki,Katlehong,1434,Gauteng,-26.37634,28.1737,9C,Alberton
+Sasol Pulane,Cnr Hospital Rd & Moseu St,Hlahatsi,Katlehong,1431,Gauteng,-26.3309,28.1553,9C,Alberton
+Sasol Chloorkop,1 Chloorkop Rd,Chloorkop,Kempton Park,1619,Gauteng,-26.0603,28.17573,9C,Kempton Park
+Sasol Spartan,10 Spartan Rd,Spartan,Kempton Park,1619,Gauteng,-26.11825,28.2004,9C,Kempton Park
+Sasol Krugersdorp North,Cnr Cecil Knight & Viljoen St,Krugersdorp North,Krugersdorp,1739,Gauteng,-26.0858,27.78005,9C,Krugersdorp
+Sasol Noordheuwel,Cnr Robert Broom Dr & Van Oordt St,Noordheuwel,Krugersdorp,1739,Gauteng,-26.0827,27.8028,9C,Krugersdorp
+Sasol Pinehaven,Cnr Hendrik Potgieter Rd & R 28,Pinehaven,Krugersdorp,1739,Gauteng,-26.06192,27.83129,9C,Krugersdorp
+Sasol Voortrekker Road,195 Voortrekker Rd,Monument,Krugersdorp,1739,Gauteng,-26.11095,27.8044,9C,Krugersdorp
+Sasol Shiraz Motors,Cnr Nirvana Dr & Protea Ave,,Lenasia,1827,Gauteng,-26.3211,27.8609,9C,Johannesburg
+Sasol Mabopane,Peter Magane Rd,,Mabopane,0190,Gauteng,-25.51341,28.04452,9C,Odi
+Sasol Americana,Cnr Johan Le Roux St & Bell Rd,Meyerton Park (Farms),Meyerton,1961,Gauteng,-26.5586,27.9956,9C,Vereeniging
+Sasol Davest,1 Pierneef Blvd,,Meyerton,1961,Gauteng,-26.55767,28.02415,9C,Vereeniging
+Sasol Risiville,15 Brockett St,Risiville,Meyerton,1929,Gauteng,-26.64471,27.9702,9C,Vereeniging
+Sasol Allandale,Allandale Rd,,Midrand,1685,Gauteng,-26.0355,28.13918,9C,Randburg
+Sasol Blue Hills,Cnr Main & Summit Rd,,Midrand,1682,Gauteng,-25.93883,28.09625,9C,Randburg
+Sasol Halfway House,865 Old Pretoria Rd,Halfway House,Midrand,1685,Gauteng,-26.0017,28.1245,9C,Randburg
+Sasol K101,Cnr Old Pretoria Rd & K101,Halfway House Estates,Midrand,1685,Gauteng,-25.9857,28.1316,9C,Randburg
+Sasol Midrand,Cnr Old Pretoria Main Rd & Le Roux Ave,Halfway House,Midrand,1685,Gauteng,-26.01077,28.1213,9C,Randburg
+Sasol Old Pretoria,Pretoria Main Rd,Waterval 5-Ir,Midrand,2066,Gauteng,-26.0245,28.114,9C,Randburg
+Sasol Waterfall,Waterfall Dr,Waterfall Ext 3,Midrand,1682,Gauteng,-26.0127,28.10175,9C,Randburg
+Sasol F & S Filling Station,25 Springs Main Rd,,Nigel,1491,Gauteng,-26.4156,28.4675,9C,Nigel
+Sasol Nigel Auto City,76 Springs Rd,,Nigel,1491,Gauteng,-26.4163,28.46244,9C,Nigel
+Sasol Clayville,Cnr Nut Ave & Industry Rd,Clayville,Olifantsfontein,1666,Gauteng,-25.9749,28.2398,9C,Kempton Park
+Sasol Midridge,2 Ridgeway Dr,Midstream Ridge,Olifantsfontein,1666,Gauteng,-25.9214,28.2102,9C,Kempton Park
+Sasol Atteridgeville,Cnr Maunde & Moloantoa St,Atteridgeville,Pretoria,0008,Gauteng,-25.77572,28.08022,9C,Pretoria
+Sasol Bon Accord Motors,841 Lavender Rd,Bon Accord,Pretoria,0009,Gauteng,-25.628,28.20375,9C,Wonderboom
+Sasol Capital Park,489 Steve Biko Rd,Gezina,Pretoria,0084,Gauteng,-25.71934,28.20238,9C,Pretoria
+Sasol Dastek,Veldpou St,Monument Park,Pretoria,0181,Gauteng,-25.81355,28.22411,9C,Pretoria
+Sasol Derdepoort,Cnr Moloto Rd & Sefako Makgatho Dr,Derdepoort,Pretoria,0002,Gauteng,-25.68485,28.2942,9C,Wonderboom
+Sasol Dorandia,Cnr Daan de Wet Nel Dr & Bokmakierie St,Dorandia,Pretoria,0182,Gauteng,-25.6689,28.15587,9C,Wonderboom
+Sasol Gezina,612 Johan Heyns Dr,Gezina,Pretoria,0084,Gauteng,-25.7137,28.2037,9C,Pretoria
+Sasol Hatfield,570 Jan Shoba St,Hatfield,Pretoria,0083,Gauteng,-25.75398,28.24078,9C,Pretoria
+Sasol Hornsnek,Cnr Hornsnek & Brits Rd,,Pretoria,0001,Gauteng,-25.6613,28.0464,9C,Wonderboom
+Sasol K8 North,Cnr Lavender Rd & R566,Annlin,Pretoria,0182,Gauteng,-25.6596,28.1899,9C,Wonderboom
+Sasol K8 South,Cnr Lavender Rd & R566,Annlin,Pretoria,0182,Gauteng,-25.6609,28.1894,9C,Wonderboom
+Sasol Kameeldrift West,"R514, Plot 184",Kameeldrift West,Pretoria,0068,Gauteng,-25.72477,27.96374,9C,Brits
+Sasol Kgabotse,Cnr President Steyn & Bakenkloof St,Wolmer,Pretoria,0182,Gauteng,-25.6653,28.1652,9C,Wonderboom
+Sasol La Montagne Motors,230 Albertus St,La Montagne,Pretoria,0184,Gauteng,-25.7463,28.318,9C,Pretoria
+Sasol Lotus Gardens,1001 WF Nkomo St,West Park,Pretoria,0183,Gauteng,-25.75049,28.1226,9C,Pretoria
+Sasol Lynnwood Ridge,Cnr Jacobson Dr & Lynnwood Rd,Lynnwood Ridge,Pretoria,0081,Gauteng,-25.76676,28.2979,9C,Pretoria
+Sasol Mamelodi,144 Maphalla St,Mamelodi Ext 13,Pretoria,0122,Gauteng,-25.71406,28.33525,9C,Wonderboom
+Sasol Minty's Pretoria,399 Bosman St,Pretoria Central,Pretoria,0002,Gauteng,-25.7523,28.1859,9C,Pretoria
+Sasol Montana,629 Sefako Makgatho Dr,Montana,Pretoria,0182,Gauteng,-25.6785,28.246,9C,Wonderboom
+Sasol Ninapark,Cnr Grafenheim St & Rachel De Beer Rd,Akasia,Pretoria,0182,Gauteng,-25.6783,28.14965,9C,Wonderboom
+Sasol Persequor,Cnr Meiring Naude Rd & Hotel St,Persequor,Pretoria,0020,Gauteng,-25.74811,28.2741,9C,Pretoria
+Sasol Philip Nel Park,Cnr Transoranje Rd & Morkel St,Philip Nel Park,Pretoria,0183,Gauteng,-25.7415,28.13611,9C,Pretoria
+Sasol Pyramid,R101,,Pretoria,0120,Gauteng,-25.56805,28.2401,9C,Wonderboom
+Sasol Quagga Road,191 Quagga Rd,Proclamation Hill,Pretoria,0002,Gauteng,-25.7592,28.1387,9C,Pretoria
+Sasol Schurveberg,R511,Schurveberg,Pretoria,0002,Gauteng,-25.7711,27.95355,9C,Pretoria
+Sasol Silverton,Cnr Pretoria & Van Wyk St,Silverton,Pretoria,0184,Gauteng,-25.7336,28.3072,9C,Pretoria
+Sasol Skinner Street,Nana Sita St,,Pretoria,0002,Gauteng,-25.7501,28.1918,9C,Pretoria
+Sasol St Bernard,960 St Bernard St,Garsfontein,Pretoria,0081,Gauteng,-25.8078,28.3171,9C,Pretoria
+Sasol Stormvoel,330 Anna Wilson St,Kilner Park,Pretoria,0186,Gauteng,-25.7118,28.2605,9C,Pretoria
+Sasol Sunnyside,Cnr Troye & Rissik St,Sunnyside,Pretoria,0002,Gauteng,-25.7564,28.2023,9C,Pretoria
+Sasol Waterkloofrif,"442 Muskejaat St, Waterkloof Ext 2",Waterkloof Ridge,Pretoria,0181,Gauteng,-25.8138,28.2402,9C,Pretoria
+Sasol West Star,Cnr Kgosi Mampuru & Visagie St,,Pretoria,0002,Gauteng,-25.7523,28.1817,9C,Pretoria
+Sasol Wonderboom Suid,742 Steve Biko Rd,Wonderboom South,Pretoria,0084,Gauteng,-25.70775,28.2012,9C,Wonderboom
+Sasol Zambezi South,709 Sefako Makgatho Dr,Montana Park,Pretoria,0151,Gauteng,-25.6797,28.25061,9C,Wonderboom
+Sasol Zandfontein,1293 Van Der Hoff Rd,Booysens,Pretoria,0082,Gauteng,-25.7161,28.1202,9C,Pretoria
+Sasol Blandford,Cnr Bellairs Dr & Blandford Rd,Northriding,Randburg,2169,Gauteng,-26.0552,27.9632,9C,Randburg
+Sasol Bromhof,Cnr C.R. Swart Dr & Freda Rd,Sonneglans,Randburg,2188,Gauteng,-26.0776,27.9684,9C,Randburg
+Sasol Fairlands,174 Smit St,Fairlands,Randburg,2170,Gauteng,-26.132,27.94415,9C,Johannesburg
+Sasol Ferndale,84 Hill St,Ferndale,Randburg,2194,Gauteng,-26.0929,27.9855,9C,Randburg
+Sasol Hill Street,29 Hill St,Ferndale,Randburg,2194,Gauteng,-26.09231,27.99941,9C,Randburg
+Sasol Malanshof,Cnr Republic Rd & Silverpine Ave,Malanshof,Randburg,2194,Gauteng,-26.0997,27.97896,9C,Randburg
+Sasol North Riding,Malibongwe Dr,Northgate,Randburg,2188,Gauteng,-26.0551,27.9548,9C,Randburg
+Sasol Olivedale,Cnr Jacaranda Ave & Amsterdam Dr,Olivedale,Randburg,2188,Gauteng,-26.0589,27.9787,9C,Randburg
+Sasol Randburg,Cnr Malibongwe Dr & Rabie St,Ruiterhof,Randburg,2194,Gauteng,-26.1098,27.98943,9C,Randburg
+Sasol Randpark Ridge,Cnr Beyers Naude Dr & Chaplin Ave,Randpark Ridge,Randburg,2169,Gauteng,-26.1038,27.94585,9C,Randburg
+Sasol Greenhills,Cnr Kenneth Rd & Falcon St,Greenhills,Randfontein,1759,Gauteng,-26.1675,27.6984,9C,Randfontein
+Sasol Allens Nek,Cnr Jim Fouche & Piet Retief Rd,Allen's Nek,Roodepoort,1709,Gauteng,-26.1221,27.9223,9C,Roodepoort
+Sasol Cosmo City,Cnr Malibongwe & South Africa Dr,Cosmo City,Roodepoort,2188,Gauteng,-26.0174,27.9394,9C,Randburg
+Sasol Featherbrooke,Cnr Hendrik Potgieter & Furrow Rd,Krugersdorp,Roodepoort,1724,Gauteng,-26.0632,27.8393,9C,Krugersdorp
+Sasol Grobler Park,Cnr Progress & Prosperity Rd,Grobler Park,Roodepoort,1724,Gauteng,-26.1496,27.8409,9C,Roodepoort
+Sasol Hendrik Potgieter,Cnr Hendrik Potgieter & Viljoen Rd,Ruimsig,Roodepoort,1724,Gauteng,-26.0683,27.8507,9C,Krugersdorp
+Sasol Kingfisher,Cnr Kingfisher & Pheasant St,Helderkruin,Roodepoort,1724,Gauteng,-26.1387,27.86715,9C,Roodepoort
+Sasol Mozart,Cnr Paul Kruger Ave & Mozart Rd,Honeydew Ridge,Roodepoort,1724,Gauteng,-26.1002,27.9052,9C,Roodepoort
+Sasol Roodekruin,Cnr of CR Swart & Ouklip Rd,Wilro Park,Roodepoort,1724,Gauteng,-26.1083,27.8561,9C,Roodepoort
+Sasol Roodepoort West,Cnr Main Reef & Serfontein Rd,Roodepoort West,Roodepoort,1724,Gauteng,-26.1499,27.86371,9C,Roodepoort
+Sasol Ruimsig,82 Peter Rd,Ruimsig,Roodepoort,1724,Gauteng,-26.09032,27.8708,9C,Roodepoort
+Sasol Struben Ridge,Cnr Christiaan De Wet Rd & Wilhelmina Ave,Allen's Nek,Roodepoort,1709,Gauteng,-26.1322,27.90053,9C,Roodepoort
+Sasol Wilropark,Cnr CR Swart Rd & Mimosa St,Wilro Park,Roodepoort,1724,Gauteng,-26.12523,27.84694,9C,Roodepoort
+Sasol Arkwright,16 Andries St,Wynberg,Sandton,2090,Gauteng,-26.11592,28.0815,9C,Randburg
+Sasol Bowling Avenue,Cnr Bowling Ave & Dartfield Rd,Sandown,Sandton,2090,Gauteng,-26.0903,28.079,9C,Randburg
+Sasol Fourways,Cnr Percy St & Fourways Blvd,Fourways,Sandton,2191,Gauteng,-26.01811,28.00395,9C,Randburg
+Sasol Marlboro Gardens,Cnr Far East Bank & Marlboro Dr,Marlboro Gardens,Sandton,2090,Gauteng,-26.0832,28.10604,9C,Randburg
+Sasol MDM,19 Arkwright Ave,Wynberg,Sandton,2090,Gauteng,-26.11587,28.0883,9C,Randburg
+Sasol Rivonia,375 Rivonia Rd,Rivonia,Sandton,2191,Gauteng,-26.04964,28.05926,9C,Randburg
+Sasol Witkoppen,Witkoppen Rd,Fourways,Sandton,2191,Gauteng,-26.0252,27.9927,9C,Randburg
+Sasol Sebokeng,1733 Moshoeshoe Rd,,Sebokeng,1983,Gauteng,-26.5805,27.8429,9C,Vanderbijlpark
+Sasol Chillies,"Mokhetle Dr, 2220 Block F",Soshanguve - F,Soshanguve,0152,Gauteng,-25.5223,28.1004,9C,Wonderboom
+Sasol Kruisfontein,Cnr Hebron & M17,Soshanguve South,Soshanguve,0152,Gauteng,-25.56709,28.0575,9C,Wonderboom
+Sasol Azalia,Cnr Dobsonville Rd & Azalia Ave,Dobsonville Gardens,Soweto,1863,Gauteng,-26.2303,27.81002,9C,Roodepoort
+Sasol Braamfischer,Cnr Braamfischer Rd & Breezy Dr,Braamfischerville,Soweto,1875,Gauteng,-26.2039,27.8712,9C,Roodepoort
+Sasol Dobsonville,Cnr Elias Motsoaledi Rd & Edwin Makhetha St,Mmesi Park,Soweto,1863,Gauteng,-26.2116,27.8708,9C,Roodepoort
+Sasol Orlando,6649 Mooki St,Orlando East,Soweto,1804,Gauteng,-26.2398,27.9185,9C,Johannesburg
+Sasol Protea Glen,17 Protea Boulevard,Protea Glen,Soweto,1819,Gauteng,-26.277,27.81664,9C,Johannesburg
+Sasol Regina Mundi,Cnr Elias Motsoaledi Rd & Chris Hani Rd,Mofolo South,Soweto,1801,Gauteng,-26.2627,27.88591,9C,Johannesburg
+Sasol Viking,165 Golden Hwy,Armadale,Soweto,2190,Gauteng,-26.2779,27.94535,9C,Johannesburg
+Sasol Geduld,42 South Main Reef,,Springs,1559,Gauteng,-26.2558,28.4238,9C,Springs
+Sasol Kingsway,Paul Kruger Hwy (R51),,Springs,1559,Gauteng,-26.20287,28.40707,9C,Benoni
+Sasol Main Reef,Cnr Paul Kruger Hwy & Main Reef Rd,Dersley Park,Springs,1501,Gauteng,-26.2031,28.4057,9C,Benoni
+Sasol Pour A Petrolie,95 Butler Rd,Nuffield,Springs,1559,Gauteng,-26.28902,28.45941,9C,Springs
+Sasol Andrew Mapheto,240 Andrew Mapheto Dr,,Tembisa,1632,Gauteng,-26.0172,28.2154,9C,Kempton Park
+Sasol Tembisa,3354 Andrew Mapheto Dr,,Tembisa,1632,Gauteng,-26.0346,28.191,9C,Kempton Park
+Sasol Central East One,2 Thomas St,,Vanderbijlpark,1911,Gauteng,-26.6996,27.84352,9C,Vanderbijlpark
+Sasol Iemas,1 Hertz Blvd,,Vanderbijlpark,1911,Gauteng,-26.6756,27.81867,9C,Vanderbijlpark
+Sasol SSS,84 Helena Lochner St,,Vanderbijlpark,1911,Gauteng,-26.7109,27.829,9C,Vanderbijlpark
+Sasol Duncanville,Cnr Houtkop Rd & King St,Duncanville,Vereeniging,1939,Gauteng,-26.6497,27.95256,9C,Vereeniging
+Sasol Peacehaven,Cnr Steel Rd & General Hertzog Rd,Peacehaven,Vereeniging,1934,Gauteng,-26.6599,27.9489,9C,Vereeniging
+Sasol River View,Cnr Hendrick Van Eck Blvd & Ascot On Vaal Rd,,Vereeniging,1904,Gauteng,-26.7157,27.8882,9C,Vereeniging
+Sasol Sedibeng,Cnr Houtkop & Harrington Rd,Duncanville,Vereeniging,1939,Gauteng,-26.6498,27.94479,9C,Vereeniging
+Sasol Sharp Stop,Cnr Playfair Blvd & Ascot on Vaal Rd,Powerville,Vereeniging,1939,Gauteng,-26.6987,27.87893,9C,Vereeniging
+Sasol Supernova,42 Voortrekker St,,Vereeniging,1939,Gauteng,-26.6808,27.9301,9C,Vereeniging
+Sasol Bekkersdal,"Khomo Ea Hlaba Ave, Stand 3510",Bekkersdal,Westonaria,1779,Gauteng,-26.2867,27.6979,9C,Westonaria
+Sasol On Randles,461 Randles Rd,Sydenham,Berea,4091,KwaZulu-Natal,-29.8318,30.9845,1A,Durban
+Sasol Bellair Road,121 Harry Gwala Rd,Wiggins,Durban,4091,KwaZulu-Natal,-29.8643,30.9641,1A,Durban
+Sasol Booth Road West,292 Harry Gwala Rd,Chesterville,Durban,4091,KwaZulu-Natal,-29.8572,30.9394,1A,Durban
+Sasol King George,Howell and RD Naidu Dr,,Durban,4091,KwaZulu-Natal,-29.82491,30.9835,1A,Durban
+Sasol NMR,61 Masabalala Yengwa Ave,Stamford Hill,Durban,4001,KwaZulu-Natal,-29.84482,31.02531,1A,Durban
+Sasol O'Flaherty,5 O' Flaherty Rd,Palmiet,Durban,4001,KwaZulu-Natal,-29.8148,30.9695,1A,Durban
+Sasol Umgeni,1169 Umgeni Rd,Stamford Hill,Durban,4001,KwaZulu-Natal,-29.8137,31.0229,1A,Durban
+Sasol Avoca,Curnick Ndlovu Hwy,Avoca Hills,Durban North,4068,KwaZulu-Natal,-29.7547,31.01165,1A,Inanda
+Sasol Eshowe,74 Osborne Rd,,Eshowe,3815,KwaZulu-Natal,-28.893,31.46944,4A,Eshowe
+Sasol Fort Curtis Service Station,139 Mangosuthu Buthelezi Dr,,Eshowe,3815,KwaZulu-Natal,-28.8782,31.4769,4A,Eshowe
+Sasol Harding,Cnr Harding St & Alexandra St,,Estcourt,3310,KwaZulu-Natal,-29.00522,29.8748,5B,Estcourt
+Sasol Hammarsdale,Kunene Rd,,Hammarsdale,3699,KwaZulu-Natal,-29.8018,30.6284,2A,Camperdown
+Sasol Mageza Service Station Howick,R617,Mpophomeni,Howick,3290,KwaZulu-Natal,-29.55343,30.1809,3B,Lions River
+Sasol Merrivale,Cnr Zeederburg & Muriel Rd,Merrivale,Howick,3291,KwaZulu-Natal,-29.5177,30.2372,3B,Lions River
+Sasol Isipingo,27-29 Phila Ndwandwe Rd,,Isipingo,4133,KwaZulu-Natal,-29.9813,30.92972,1A,Durban
+Sasol Jozini,P449 Main Rd,Makhonyeni,Jozini,3987,KwaZulu-Natal,-27.4329,32.1008,57A,Ubombo
+Sasol Petro Junction,Hibiscus Rd,,KwaDukuza,4449,KwaZulu-Natal,-29.33021,31.2936,3A,Lower Tugela
+Sasol Stanger,3 Industria Crescent,Stanger,KwaDukuza,4449,KwaZulu-Natal,-29.34416,31.2892,3A,Lower Tugela
+Sasol King Shaka Airport,Cnr Link Rd & King Shaka Dr,,La Mercy,4399,KwaZulu-Natal,-29.6218,31.1006,1A,Inanda
+Sasol Margate,Cnr National Rd & Marine Dr,,Margate,4275,KwaZulu-Natal,-30.85663,30.3719,4A,Port Shepstone
+Sasol Melmoth,20 Victoria St,,Melmoth,3835,KwaZulu-Natal,-28.5914,31.3968,5A,Mtonjaneni
+Sasol Mount Edgecombe,34 Siphosethu Rd,,Mount Edgecombe,4302,KwaZulu-Natal,-29.7053,31.0362,1A,Inanda
+Sasol Allen Street Newcastle,Cnr Allen St & Memel Rd,,Newcastle,2940,KwaZulu-Natal,-27.7455,29.93307,6C,Newcastle
+Sasol Kings,9 Harding St,Newcastle CBD,Newcastle,2940,KwaZulu-Natal,-27.7547,29.9399,6C,Newcastle
+Sasol Maathula's,"P-50 Main Rd, Erf 1252",,Nkandla,3855,KwaZulu-Natal,-28.61796,31.08901,5A,Nkandla
+Sasol Mageza Service Station Ridge Park,Cnr Archie Gumede Dr & Skhumbuzo Ngwenya Rd,Ridgepark,Pietermaritzburg,3201,KwaZulu-Natal,-29.6491,30.36487,3B,Pietermaritzburg
+Sasol Pat Duckham Motors,14 Peter Kerchoff St,,Pietermaritzburg,3201,KwaZulu-Natal,-29.60003,30.36979,3B,Pietermaritzburg
+Sasol Pitstop,1 Alan Paton Ave,Scottsville,Pietermaritzburg,3201,KwaZulu-Natal,-29.6126,30.3887,3B,Pietermaritzburg
+Sasol Raisethorpe,7-9 Dr Chota Motala Rd,Rosedale,Pietermaritzburg,3201,KwaZulu-Natal,-29.5701,30.4058,3B,Pietermaritzburg
+Sasol Cowies Hill,860 Josiah Gumede Rd,Cowies Hill,Pinetown,3610,KwaZulu-Natal,-29.83296,30.8981,1A,Pinetown
+Sasol Hans Dettman,17 Newton Rd,Queensburgh,Pinetown,4091,KwaZulu-Natal,-29.85513,30.8731,1A,Pinetown
+Sasol Port Shepstone,20 Nelson Mandela Dr,,Port Shepstone,4240,KwaZulu-Natal,-30.7404,30.446,4A,Port Shepstone
+Sasol Sunpark,258 Shallcross Rd,Shallcross Ext 2,Queensburgh,4093,KwaZulu-Natal,-29.8998,30.8783,1A,Chatsworth
+Sasol Taylorshalt,82 Selby Msimang Rd,,Taylors Halt,3315,KwaZulu-Natal,-29.6836,30.18846,3B,Pietermaritzburg
+Sasol Fairbreeze,780 Gopalall Hurbans,Fairbreeze,Tongaat,4400,KwaZulu-Natal,-29.5467,31.137,1A,Inanda
+Sasol Salt Rock,71 Old Fort Rd,Salt Rock,Umhlali,4390,KwaZulu-Natal,-29.48265,31.2274,3A,Lower Tugela
+Sasol Umzinto,"Park Rynie Rd, Lot 118",,Umzinto,4200,KwaZulu-Natal,-30.3085,30.669,3A,Umzinto
+Sasol Verulam,Charnwood Rd,Riyadh,Verulam,4339,KwaZulu-Natal,-29.6555,31.06054,1A,Inanda
+Sasol Bela Bela,12 Potgieter Rd,,Bela-Bela,0480,Limpopo,-24.88664,28.29622,10C,Bela-Bela (Warmbad)
+Sasol Groblersdal,32 Hereford St,,Groblersdal,0470,Limpopo,-25.1606,29.3949,10C,Groblersdal
+Sasol Nkuna Kraal,Cnr R578 & D3744 Rd,Nkuzana,Hlanganani,0920,Limpopo,-23.21292,30.3105,13C,Hlanganani
+Sasol Malamulele,Cnr Moeketsi & Malamulele Rd,,Malamulele,0982,Limpopo,-23.0053,30.6848,64C,Malamulele
+Sasol Turfloop,R71,Ga Thoka,Mankweng,0727,Limpopo,-23.88924,29.70026,12C,Thabamoopo (Mankweng)
+Sasol Modimolle,18 Nelson Mandela Dr,,Modimolle,0510,Limpopo,-24.7106,28.4152,11C,Waterberg (Modimolle)
+Sasol Mokopane,Cnr Nelson Mandela & Thabo Mbeki Dr,,Mokopane,0601,Limpopo,-24.1813,29.0142,11C,Mokopane (south of Tropic of Capricorn)
+Sasol Zebetiela North,N1 Hwy,,Mokopane,0536,Limpopo,-24.27142,28.9942,11C,Mokopane (south of Tropic of Capricorn)
+Sasol Zebetiela South,N1 Hwy,,Mokopane,0536,Limpopo,-24.27274,28.9956,11C,Mokopane (south of Tropic of Capricorn)
+Sasol Verbaard,"N1, Farm Verbaard",,Musina,0900,Limpopo,-22.4596,29.9928,16C,Musina (west of 30)
+Sasol Siloam,"R523, Portion 9 of Farm Siloam 199MT",,Nzhelele,0993,Limpopo,-22.9,30.18704,13C,Dzanani Central
+Sasol Bakers Garage,11/12 Thabo Mbeki St,Polokwane Central,Polokwane,0699,Limpopo,-23.91221,29.44974,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Baobab,3 Aloe Vera St,Baobab Gardens,Polokwane,0699,Limpopo,-23.8863,29.497,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Bendor,Cnr Outspan Dr & General Maritz St,Bendor,Polokwane,0699,Limpopo,-23.8924,29.47205,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Crossing,Cnr Landdros Mare & Vermikuliet St,,Polokwane,0700,Limpopo,-23.8725,29.4637,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Dendron Road,Dendron Rd,,Polokwane,0699,Limpopo,-23.8689,29.43512,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Dikwena,"Moletjie Moshate Rd, Stand No 01",Mabokelele,Polokwane,0709,Limpopo,-23.7645,29.3014,12C,Seshego
+Sasol Ga Semenya,"R521, Stand 6046",Ga-Semenya,Polokwane,0753,Limpopo,-23.6785,29.39031,12C,Seshego
+Sasol Gateway,Cnr R101 & Veldspaat St,,Polokwane,0699,Limpopo,-23.8607,29.47198,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Jorissen,Cnr Dorp & Jorissen St,Polokwane Central,Polokwane,0700,Limpopo,-23.9052,29.45931,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Madiba Park,110 Nelson Mandela Dr,Seshego,Polokwane,0741,Limpopo,-23.86413,29.4074,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Makgodu,"R521, Stand No 780",Makgodu,Polokwane,0709,Limpopo,-23.72272,29.40511,12C,Seshego
+Sasol Marshall,147 Marshall St,,Polokwane,0700,Limpopo,-23.9171,29.4614,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Penina Park,Cnr Timbavati & Kerk St,Penina Park,Polokwane,0699,Limpopo,-23.93617,29.4497,12C,Polokwane (south of Tropic of Capricorn)
+Sasol R71 East Ridge,"Cnr Rd R71 & Rd A, Ext 3, Portion 68 of East Ridge",Dalmada,Polokwane,0699,Limpopo,-23.89754,29.53374,12C,Polokwane (south of Tropic of Capricorn)
+Sasol Matoks,Ramokgopa Rd,,Sefene,0812,Limpopo,-23.4941,29.72563,13C,Sekgosese
+Sasol Steelpoort,R555,,Steelpoort,1133,Limpopo,-24.7306,30.2146,10C,Lydenburg (Mashishing)
+Sasol Thabazimbi,2 Jacaranda St,,Thabazimbi,0387,Limpopo,-24.5856,27.41803,12C,Thabazimbi (east of 27)
+Sasol Thavhani Mall,R524,,Thohoyandou,0950,Limpopo,-22.9822,30.46395,13C,Thohoyandou (west of 31)
+Sasol Thohoyandou,Cnr Main & Punda Maria Rd,,Thohoyandou,0950,Limpopo,-22.9847,30.457,13C,Thohoyandou (west of 31)
+Sasol Tshilidzini,950 Punda Maria Rd,Tshisahulu,Thohoyandou,0950,Limpopo,-22.9928,30.4201,13C,Thohoyandou (west of 31)
+Sasol Mutale IEC,Cnr Tshandama & Thengwe Rd,,Tshandama,0970,Limpopo,-22.76078,30.517,14C,Mutale
+Sasol Agatha,Cnr Agatha St & Sirkel Dr,Arbor Park,Tzaneen,0850,Limpopo,-23.8384,30.1535,63C,Letaba
+Sasol Claude Wheatley,Cnr Claude Wheatley & Skirving St,Arbor Park,Tzaneen,0850,Limpopo,-23.8337,30.16311,63C,Letaba
+Sasol Sapekoe,Cnr Plantasie Ave & Sapekoe Dr,,Tzaneen,0850,Limpopo,-23.83385,30.16993,63C,Letaba
+Sasol Tzaneen,Wolkberg Dr,Aqua Park,Tzaneen,0850,Limpopo,-23.82464,30.1568,63C,Letaba
+Sasol Super Service Station,98 Dyer St,,Balfour,2410,Mpumalanga,-26.6616,28.5923,9C,Balfour
+Sasol Bethal,12 Vuyusile Mini St,,Bethal,2309,Mpumalanga,-26.45461,29.46102,9C,Bethal
+Sasol N17 Bethal,Cnr Jabulani Selepe & Moses Kotane St,,Bethal,2309,Mpumalanga,-26.45318,29.4665,9C,Bethal
+Sasol Khazamula,Cnr R573 & Absolom Rd,,Buhlebesizwe,2153,Mpumalanga,-25.3658,28.8648,10C,Mkobola
+Sasol Delmas,3 Samuel Rd,,Delmas,2210,Mpumalanga,-26.1481,28.6763,9C,Delmas
+Sasol Safari Motors,54 Sarel Cilliers St,,Delmas,2210,Mpumalanga,-26.1495,28.6889,9C,Delmas
+Sasol Doornkop,N11,,Doornkop,0470,Mpumalanga,-25.6307,29.43711,10C,Middelburg (Mpumalanga)
+Sasol Gordon Road,Cnr Gordon & OR Tambo Rd,Die Heuwel,Emalahleni,1034,Mpumalanga,-25.8602,29.2353,9C,Witbank (eMalahleni)
+Sasol Grassnyers,Cnr Mandela & Diederichs St,,Emalahleni,1034,Mpumalanga,-25.8734,29.20902,9C,Witbank (eMalahleni)
+Sasol Highveld,1 Mandela Dr,Zeekoewater 311-Js,Emalahleni,1035,Mpumalanga,-25.88424,29.2614,9C,Witbank (eMalahleni)
+Sasol Leyds,Cnr Voortrekker St & Leyds Ave,,Emalahleni,1034,Mpumalanga,-25.8652,29.21965,9C,Witbank (eMalahleni)
+Sasol Sherita's,Walter Sisulu Dr,,Emalahleni,1034,Mpumalanga,-25.8821,29.20776,9C,Witbank (eMalahleni)
+Sasol Swartbos,Cnr OR Tambo & Voortrekker Rd,,Emalahleni,1034,Mpumalanga,-25.85751,29.2298,9C,Witbank (eMalahleni)
+Sasol Watermeyer,Cnr Hans Strydom Ave & Watermeyer St,,Emalahleni,1034,Mpumalanga,-25.9028,29.23556,9C,Witbank (eMalahleni)
+Sasol Witbank,Cnr OR Tambo Rd & Stevenson St,,Emalahleni,1034,Mpumalanga,-25.89911,29.2329,9C,Witbank (eMalahleni)
+Sasol Embalenhle,R580,,Embalenhle,2285,Mpumalanga,-26.5248,29.096,9C,Highveld Ridge (Secunda)
+Sasol Waterval Boven Motors,12 3rd Ave,Waterval-Boven,Emgwenya,1195,Mpumalanga,-25.64455,30.32634,10C,Waterval Boven
+Sasol Ermelo,119 Church St,,Ermelo,2351,Mpumalanga,-26.5186,29.9842,8C,Ermelo
+Sasol Evander,"Braam Fisher Dr, Erf 2519, Ext 6",,Evander,2280,Mpumalanga,-26.48374,29.1112,9C,Highveld Ridge (Secunda)
+Sasol N17 Plaza,Cnr N17 & R546,Kinross,Evander,2280,Mpumalanga,-26.42953,29.0932,9C,Highveld Ridge (Secunda)
+Sasol N17 Truckstop,Cnr N17 & R546,Kinross,Evander,2280,Mpumalanga,-26.4297,29.09344,9C,Highveld Ridge (Secunda)
+Sasol Dayizenza,R538,,Hazyview,1242,Mpumalanga,-25.1454,31.129,61C,White River
+Sasol Hazyview,R40,,Hazyview,1242,Mpumalanga,-25.0621,31.129,61C,White River
+Sasol Emkhatsini,Cnr Ka Nyamazane Rd & R538,Emkhatsini,Karino,1204,Mpumalanga,-25.46677,31.0929,61C,Nelspruit (Mbombela)
+Sasol Kinross,Cnr Main Rd & Spitz St,,Kinross,2270,Mpumalanga,-26.4229,29.1009,9C,Highveld Ridge (Secunda)
+Sasol Komatipoort,N4 National Rd,,Komatipoort,1340,Mpumalanga,-25.44729,31.94401,61C,Barberton
+Sasol Kriel,Cnr Merlin Cres & Arcade St,,Kriel,2271,Mpumalanga,-26.2471,29.2706,9C,Kriel
+Sasol Kwamhlushwa,1877 Main Rd,,Kwamhlushwa,1337,Mpumalanga,-25.6571,31.6829,61C,Nkomazi
+Sasol Lydenburg,"Viljoen St, No. 7 Jocks Country Stall",,Lydenburg,1120,Mpumalanga,-25.11166,30.44763,10C,Lydenburg (Mashishing)
+Sasol Mashishing,"Main St, The Heads Shopping Centre",Mashishing,Lydenburg,1120,Mpumalanga,-25.1032,30.48263,10C,Lydenburg (Mashishing)
+Sasol Malelane,Cnr Air & Kiepersol St,,Malelane,1320,Mpumalanga,-25.5001,31.5091,61C,White River
+Sasol Marite,"Cnr R40 & D43974 Rd, Portion 8 Of Farm Marite 287",,Marite,1284,Mpumalanga,-24.9565,31.1273,61C,Mapulaneng
+Sasol Nelspruit,Cnr Samora Machel Dr & Bell St,,Mbombela,1201,Mpumalanga,-25.46975,30.9831,61C,Nelspruit (Mbombela)
+Sasol West End,Cnr Madiba & Enos Mabuza Dr,Sonheuwel,Mbombela,1201,Mpumalanga,-25.49212,30.9615,61C,Nelspruit (Mbombela)
+Sasol Kilo Street,Mandela Dr,Mineralia,Middelburg,1055,Mpumalanga,-25.7981,29.47312,10C,Middelburg (Mpumalanga)
+Sasol Meyer Street,Cnr Meyer & Koets St,,Middelburg,1055,Mpumalanga,-25.7696,29.47175,10C,Middelburg (Mpumalanga)
+Sasol Mhluzi,Cnr Protea & Ngwako St,,Middelburg,1055,Mpumalanga,-25.7528,29.4496,10C,Middelburg (Mpumalanga)
+Sasol Middelburg,Cnr Dr Beyers Naude & Lilian Ngoyi St,,Middelburg,1055,Mpumalanga,-25.7631,29.4631,10C,Middelburg (Mpumalanga)
+Sasol Nkululeko,Cnr Ikageng & Nkululeko Ave,Mhluzi,Middelburg,1055,Mpumalanga,-25.759,29.4262,10C,Middelburg (Mpumalanga)
+Sasol Rex Middelburg,3 Walter Sisulu St,,Middelburg,1055,Mpumalanga,-25.7684,29.4545,10C,Middelburg (Mpumalanga)
+Sasol Mkhuhlu,R536,,Mkhuhlu,1246,Mpumalanga,-24.98419,31.24664,61C,Mapulaneng
+Sasol Ogies,Cnr Unie & Van Riebeeck St,,Ogies,2230,Mpumalanga,-26.0527,29.0471,9C,Witbank (eMalahleni)
+Sasol Church Street,28 Church St,,Piet Retief,2380,Mpumalanga,-27.0096,30.804,58C,Piet Retief (eMkhondo)
+Sasol Piet Retief,Cnr Theo Mocke & Church St,,Piet Retief,2380,Mpumalanga,-26.9921,30.7979,58C,Piet Retief (eMkhondo)
+Sasol Gate One,Cnr PDP Kruger St & Nelson Mandela St,,Secunda,2302,Mpumalanga,-26.5272,29.1774,9C,Highveld Ridge (Secunda)
+Sasol Nelson Mandela,Pieter Wenning St,,Secunda,2302,Mpumalanga,-26.5225,29.2053,9C,Highveld Ridge (Secunda)
+Sasol Secunda CBD,Cnr Oliver Tambo Dr & PDP Kruger St,,Secunda,2302,Mpumalanga,-26.50862,29.1854,9C,Highveld Ridge (Secunda)
+Sasol Secunda Junxion,R580,,Secunda,2302,Mpumalanga,-26.49815,29.2078,9C,Highveld Ridge (Secunda)
+Sasol Stadium,Walter Sisulu Rd,,Secunda,2302,Mpumalanga,-26.51108,29.176,9C,Highveld Ridge (Secunda)
+Sasol Value,Cnr Oliver Tambo Dr & Charl Cilliers St,,Secunda,2302,Mpumalanga,-26.512,29.1993,9C,Highveld Ridge (Secunda)
+Sasol Flora Park,Cnr FD Viljoen Rd & Bauman St,Florapark,Standerton,2429,Mpumalanga,-26.93042,29.23332,8C,Standerton
+Sasol Junxion,Cnr Baumann & Beyers Naude St,Junxion Shopping Centre,Standerton,2430,Mpumalanga,-26.9312,29.24223,8C,Standerton
+Sasol Thulamahashe,Main Rd,,Thulamahashe,1365,Mpumalanga,-24.7253,31.21012,61C,Mhala
+Sasol Axis Park,R40,Axis Industrial Park,White River,1204,Mpumalanga,-25.3807,30.9867,61C,White River
+Sasol Kingsview,Cnr R40 & R537,,White River,1240,Mpumalanga,-25.3395,31,61C,White River
+Sasol Brits 1,Cnr R511 & R566,,Brits,0250,North West,-25.6533,27.81222,9C,Brits
+Sasol Brits 3,11 Van Deventer St,,Brits,0250,North West,-25.6273,27.7814,9C,Brits
+Sasol Brits Central,9 Van Velden St,,Brits,0250,North West,-25.6315,27.7829,9C,Brits
+Sasol Danman Stop,"Cnr R104 & R512, Portion 386 of portion 119 of Zandfontein Farm, 447 JQ",,Brits,0216,North West,-25.7212,27.78033,9C,Brits
+Sasol Sunshine Dunes Motors,73 Spoorweg St,,Brits,0250,North West,-25.6428,27.77532,9C,Brits
+Sasol Zilkaatsnek,Cnr R511 & R513,Zilkaatsnek,Brits,8626,North West,-25.68851,27.8741,9C,Brits
+Sasol Ifafi,Cnr Die Ou Wapad & Cannon Cres,Ifafi,Hartbeespoort,0260,North West,-25.74383,27.89991,9C,Brits
+Sasol Golden Service Station,Cnr Margaretha Prinsloo & Barend St,,Klerksdorp,2571,North West,-26.86011,26.6703,9C,Klerksdorp
+Sasol Goudkop,59 Connie Ave,Adamayview,Klerksdorp,2571,North West,-26.8501,26.69049,9C,Klerksdorp
+Sasol Aerodrome,Cnr Nelson Mandela Dr & Sekame St,,Mahikeng,2745,North West,-25.83591,25.63667,11C,Molopo
+Sasol Mafikeng,Cnr Robinson St & Molopo Rd,,Mahikeng,2745,North West,-25.8667,25.645,11C,Molopo
+Sasol Mmabatho,Cnr Dr Albert Luthuli & Ext39 Rd,,Mahikeng,2745,North West,-25.8386,25.589,11C,Molopo
+Sasol Riviera Park,Cnr Shippard St & Jacaranda Ave,Riviera Park,Mahikeng,2745,North West,-25.85563,25.66394,11C,Molopo
+Sasol Bosplaas,"Makapanstad Rd, Plot 112",,Makapanstad,0404,North West,-25.24345,28.1274,9C,Moretele 1
+Sasol Baillie Park,2 Parys Ave,Baillie Park,Potchefstroom,2531,North West,-26.71201,27.1102,9C,Potchefstroom
+Sasol Ikageng,4563 Lekhele St,Ikageng,Potchefstroom,2539,North West,-26.7203,27.0612,9C,Potchefstroom
+Sasol Van's,296 Walter Sisulu Ln,,Potchefstroom,2531,North West,-26.726,27.0962,9C,Potchefstroom
+Sasol Kroondal,Cnr Rd D108 & Ikemeleng Rd,Kroondal,Rustenburg,0129,North West,-25.69811,27.3358,9C,Rustenburg
+Sasol Marikana,"Marikana Rd, Portion 75 of Rooikoppies Farm",Marikana,Rustenburg,0284,North West,-25.6949,27.4931,9C,Rustenburg
+Sasol Protea Park,Cnr Boven St & President Mbeki Dr,Protea Park,Rustenburg,0299,North West,-25.68082,27.2205,9C,Rustenburg
+Sasol Rustenburg,Cnr Von Wielligh St & Beyers Naude Dr,,Rustenburg,0299,North West,-25.6764,27.23877,9C,Rustenburg
+Sasol Inn,72 Kruger St,,Wolmaransstad,2630,North West,-27.1941,25.9744,10C,Wolmaransstad
+Sasol Moshaweng IEC,Main Rd,,Dithakong,8604,Northern Cape,-26.71932,23.1612,15C,Kudumane
+Sasol Kimberley,221A Barkly Rd,Homestead,Kimberley,8301,Northern Cape,-28.71431,24.75,11C,Kimberley
+Sasol Jimbos,2 Kromme Ave,,Postmasburg,8420,Northern Cape,-28.31935,23.06964,13C,Postmasburg
+Sasol De Bron,285 De Bron Rd,Kleinbron Estate,Cape Town,7560,Western Cape,-33.85496,18.6917,1A,Kuils River
+Sasol Erica Road,75 Erica Dr,Belhar,Cape Town,7493,Western Cape,-33.94182,18.62901,1A,Bellville
+Sasol Hindle Road,"Cnr Hindle Rd & Eersriv Way, Shoprite Centre",Sunset Glen,Cape Town,7100,Western Cape,-33.9864,18.6892,1A,Kuils River
+Sasol Horizon Motors,Cnr Bunny St & 6th Ave,Kensington,Cape Town,7405,Western Cape,-33.91274,18.50453,1A,Cape Town
+Sasol Kommetjie,Cnr Kommetjie Main Rd & Lekkerwater Rd,Capri,Cape Town,7975,Western Cape,-34.1322,18.38274,1A,Simon's Town
+Sasol La Belle,Cnr La Belle & Willow Rd,Stikland Industrial,Cape Town,7530,Western Cape,-33.9036,18.6681,1A,Bellville
+Sasol Maitland,Cnr 5th Ave & Voortrekker Rd,Maitland,Cape Town,7405,Western Cape,-33.91965,18.50452,1A,Cape Town
+Sasol Melkbosstrand,Birkenhead Dr,Melkbosstrand,Cape Town,7441,Western Cape,-33.73203,18.4442,1A,Malmesbury (south of 33 30)
+Sasol Modderdam,"Cnr Robert Sobukwe & Amandel Rd, Cavalier Retail Centre",Parow Industrial,Cape Town,7493,Western Cape,-33.9405,18.6089,1A,Bellville
+Sasol Montague Gardens,35 Montague Dr,Montague Gardens,Cape Town,7441,Western Cape,-33.86786,18.51764,1A,Cape Town
+Sasol Oaks,179 Durban Rd,Bellville,Cape Town,7530,Western Cape,-33.8907,18.6321,1A,Bellville
+Sasol Observatory,189 Lower Main Rd,Observatory,Cape Town,7925,Western Cape,-33.93642,18.46793,1A,Cape Town
+Sasol Ottery,Cnr Old Ottery & New Ottery Rd,Ottery,Cape Town,7800,Western Cape,-34.0182,18.5134,1A,Wynberg
+Sasol Parklands,Cnr Raats & Parklands Main Rd,Parklands,Cape Town,7441,Western Cape,-33.8191,18.4963,1A,Cape Town
+Sasol Salt River,261 Victoria Rd,Salt River,Cape Town,7925,Western Cape,-33.932,18.4569,1A,Cape Town
+Sasol Somerset West,R44,"Firgrove Rural, Somerset West",Cape Town,7130,Western Cape,-34.0838,18.8188,2A,Somerset West
+Sasol George Highway,N2,Kraaibosch,George,6529,Western Cape,-33.99197,22.5204,3A,George
+Sasol Oasis,Cnr Luven St & Nelson Mandela Blvd,George Industria,George,6536,Western Cape,-33.97133,22.4681,3A,George
+Sasol Roelf En Jacks,Nelson Mandela Blvd,,George,6529,Western Cape,-33.97329,22.47012,3A,George
+Sasol Harkerville,N2,,Harkerville,6604,Western Cape,-34.03786,23.226,4A,Knysna
+Sasol Kleinmond,80 Main Rd,,Kleinmond,7195,Western Cape,-34.3403,19.02382,5A,Caledon
+Sasol Paarl,Bartolomeu St,,Paarl,7646,Western Cape,-33.6944,18.993,2A,Paarl
