@@ -52,7 +52,7 @@ export interface OfferingGroup {
   rows: OfferingRow[];
 }
 
-const safeLink = (url?: string): string | undefined => {
+export const safeLink = (url?: string): string | undefined => {
   if (!url) return undefined;
   const trimmed = url.trim();
   if (!trimmed) return undefined;

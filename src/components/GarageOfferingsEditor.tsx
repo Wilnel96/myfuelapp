@@ -1,4 +1,5 @@
-import { GarageOfferings, LoyaltyProgram, CountedList } from '../lib/garageOfferings';
+import { ExternalLink } from 'lucide-react';
+import { GarageOfferings, LoyaltyProgram, CountedList, safeLink } from '../lib/garageOfferings';
 
 interface GarageOfferingsEditorProps {
   offerings: GarageOfferings;
@@ -303,6 +304,17 @@ export default function GarageOfferingsEditor({ offerings, onChange }: GarageOff
                   onChange={(e) => updateProgram(index, { info_link: e.target.value })}
                   className="w-full border border-gray-300 rounded px-3 py-1.5 text-sm"
                 />
+                {safeLink(program.info_link) && (
+                  <a
+                    href={safeLink(program.info_link)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800 hover:underline"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Open website
+                  </a>
+                )}
                 <textarea
                   rows={3}
                   placeholder="How it works — e.g. Bus drivers get R30 free spend in the shop when stopping with a bus and passengers get off and spend in the shop"
