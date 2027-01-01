@@ -31,6 +31,8 @@
 - Draw/Return Vehicle screens include editable Date & Time fields defaulting to now.
 - Shared offerings module/editor/display helpers used across all five screens; old-format saved offerings still render.
 - Driver purchase pickers and nearest-garage card label pending-finalization garages "(Card Only)".
+- **Driver Garage Directory note (updated):** states refueling is possible at any listed garage with Credit/Debit card payment, and that garages with an organization account show as "Active Account" (replaces old wording implying admin setup needed).
+- **Active Account search:** drivers from organizations with garage accounts get an "Active Accounts" toggle filter; searching "Active Account" also filters to those garages; search placeholder mentions it.
 
 ## Decisions, constraints & rationale
 
@@ -41,7 +43,8 @@
 - **Editable draw/return dates (implemented):** Both default to now, driver-settable. No future dates; return can't precede draw; draw can't predate last return (blocked with message). Backdated draw change logs a "Vehicle draw date/time changed by driver" exception and emails the PDF report.
 - **Grouped offerings restructure (implemented):** Shared module across all five screens; no DB migration (JSONB). Loyalty implemented as structured list (name + link + description). Old-format offerings still display.
 - **Loyalty link handling (implemented):** "How it works" links open in a new tab; URLs saved without a scheme get `https://` prepended automatically.
-- **Pending finalization / card-only (implemented):** Rather than keeping ~3,775 imported garages in "pending" for months, they were activated with a "pending finalization by garage dealer" flag, displayed as "Active (Pending)". Drivers can refuel there but only via credit/debit card; account refueling is blocked in the driver app **and** server-side in the transaction edge function (can't be bypassed). Dealer finalization = untick the flag in Garage Management, which re-enables account refueling. All pending garages already carried a "card only" capability. Status stays `pending` in DB; listings and driver flow treat flagged garages as active. Deployed build + edge function; publishing required to go live.
+- **Pending finalization / card-only (implemented):** ~3,775 imported garages activated with a "pending finalization by garage dealer" flag, displayed as "Active (Pending)". Drivers can refuel there but only via credit/debit card; account refueling blocked in driver app **and** server-side in the transaction edge function (can't be bypassed). Dealer finalization = untick flag in Garage Management, re-enabling account refueling. Status stays `pending` in DB; listings and driver flow treat flagged garages as active.
+- **Garage directory fix (implemented):** New pending-finalization column required a column-permissions grant (caused directory loading error until fixed). Driver directory now shows corrected note and Active Account filtering as above. Publishing required to go live.
 
 ## Open questions & assumptions
 

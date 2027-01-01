@@ -58,6 +58,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
   const [expandedGarageId, setExpandedGarageId] = useState<string | null>(null);
   const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const [sortByDistance, setSortByDistance] = useState(false);
+  const [accountFilter, setAccountFilter] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -160,13 +161,19 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
 
   const filteredGarages = garages
     .filter(garage => {
+      if (accountFilter && !garage.hasAccount) return false;
+
       const term = searchTerm.toLowerCase();
+      if (!term) return true;
 
       const nameMatch = garage.name.toLowerCase().includes(term);
       const cityMatch = garage.city.toLowerCase().includes(term);
       const districtMatch = (garage.magisterial_district || '').toLowerCase().includes(term);
       const provinceMatch = garage.province.toLowerCase().includes(term);
       const brandMatch = (garage.fuel_brand || '').toLowerCase().includes(term);
+      const accountMatch = garage.hasAccount
+        ? term === 'active account' || 'active account'.includes(term)
+        : false;
 
       let offeringsMatch = false;
       if (garage.other_offerings) {
@@ -174,7 +181,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
         offeringsMatch = searchOfferings(offerings, term);
       }
 
-      return nameMatch || cityMatch || districtMatch || provinceMatch || brandMatch || offeringsMatch;
+      return nameMatch || cityMatch || districtMatch || provinceMatch || brandMatch || accountMatch || offeringsMatch;
     })
     .map(garage => {
       if (userLocation && garage.latitude && garage.longitude) {
@@ -213,7 +220,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
         <div className="mb-4 space-y-3">
           <input
             type="text"
-            placeholder="Search by name, city, brand, or offerings..."
+            placeholder="Search by name, city, brand, offerings, or 'Active Account'..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full border-2 border-gray-300 rounded-lg px-4 py-4 text-base bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
@@ -221,6 +228,18 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
           />
 
           <div className="flex gap-2">
+            {organizationId && (
+              <button
+                onClick={() => setAccountFilter(v => !v)}
+                className={`px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 ${
+                  accountFilter
+                    ? 'bg-green-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                Active Accounts
+              </button>
+            )}
             {!userLocation ? (
               <button
                 onClick={getUserLocation}
@@ -267,7 +286,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
             <div className="text-sm text-blue-900">
               <p className="font-medium mb-1">Garage Directory</p>
-              <p>All registered garages are shown. Garages marked as "Active" have accounts set up for your organization. Contact your administrator to set up new garage accounts.</p>
+              <p>Refueling can be done at any of the garages shown. Payment is via Credit/Debit card. If your organization has an active account with certain garages, this is shown as "Active Account" — use the Active Accounts button or search "Active Account" to find them. Contact your administrator to set up new garage accounts.</p>
             </div>
           </div>
         )}
