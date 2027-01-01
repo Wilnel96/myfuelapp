@@ -10,7 +10,7 @@ import { GarageOfferings, hasOfferings, searchOfferings } from '../lib/garageOff
 const GARAGE_DIRECTORY_COLUMNS =
   'id, organization_id, name, address_line_1, address_line_2, city, magisterial_district, province, postal_code, country, ' +
   'latitude, longitude, email_address, phone_number, contact_persons, fuel_brand, fuel_types, fuel_prices, ' +
-  'other_offerings, garage_capabilities, price_zone, vat_number, status';
+  'other_offerings, garage_capabilities, price_zone, vat_number, status, pending_finalization';
 
 interface ContactPerson {
   name: string;
@@ -34,6 +34,7 @@ interface Garage {
   email_address: string;
   commission_rate: number;
   status: string;
+  pending_finalization?: boolean;
   fuel_types: string[];
   fuel_prices: Record<string, number>;
   fuel_brand?: string;
@@ -70,7 +71,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
     if (organizationId) {
       // For drivers: show all garages, mark which ones have accounts
       const [garagesResult, accountsResult] = await Promise.all([
-        fetchAllGarages(GARAGE_DIRECTORY_COLUMNS, (q) => q.eq('status', 'active')),
+        fetchAllGarages(GARAGE_DIRECTORY_COLUMNS, (q) => q.in('status', ['active', 'pending'])),
         supabase
           .from('organization_garage_accounts')
           .select('garage_id')
@@ -88,7 +89,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
       }
     } else {
       // For non-drivers: show all active garages
-      const garagesData = await fetchAllGarages(GARAGE_DIRECTORY_COLUMNS, (q) => q.eq('status', 'active'));
+      const garagesData = await fetchAllGarages(GARAGE_DIRECTORY_COLUMNS, (q) => q.in('status', ['active', 'pending']));
 
       if (garagesData) {
         setGarages(garagesData);
@@ -293,6 +294,11 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="text-lg font-bold text-gray-900">{garage.name}</h3>
+                        {garage.pending_finalization && (
+                          <span className="px-2 py-0.5 bg-amber-100 text-amber-800 text-xs font-medium rounded-full">
+                            Active (Pending)
+                          </span>
+                        )}
                         {organizationId && (
                           garage.hasAccount ? (
                             <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs font-medium rounded-full">

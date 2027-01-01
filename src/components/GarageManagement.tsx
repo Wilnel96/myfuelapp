@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { friendlyError } from '../lib/errors';
 import { GARAGE_COLUMNS } from '../lib/garageColumns';
 import { fetchAllGarages } from '../lib/cachedQueries';
+import { garageStatusLabel, garageStatusBadgeClass, isPendingFinalization } from '../lib/garageStatus';
 import { Store, Plus, CreditCard as Edit2, Trash2, X, Search, MapPin, Phone, Mail, Smartphone, ArrowLeft, Download } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import GarageContactManagement from './GarageContactManagement';
@@ -50,6 +51,7 @@ interface Garage {
   branch_code: string;
   commission_rate: number;
   status: string;
+  pending_finalization?: boolean;
   fuel_types?: string[];
   fuel_prices?: Record<string, number>;
   fuel_brand?: string;
@@ -256,6 +258,7 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
     branch_code: '',
     commission_rate: 0.5,
     status: 'active',
+    pending_finalization: false,
     fuel_types: [] as string[],
     fuel_prices: {} as Record<string, number>,
     fuel_brand: '',
@@ -442,6 +445,7 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
       branch_code: garage.branch_code,
       commission_rate: garage.commission_rate,
       status: garage.status,
+      pending_finalization: garage.pending_finalization || false,
       fuel_types: garage.fuel_types || [],
       fuel_prices: roundedFuelPrices,
       fuel_brand: garage.fuel_brand || '',
@@ -487,6 +491,7 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
       branch_code: '',
       commission_rate: 0.5,
       status: 'active',
+      pending_finalization: false,
       fuel_types: [],
       fuel_prices: {},
       fuel_brand: '',
@@ -1017,6 +1022,23 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
                 </div>
               </div>
 
+              <div>
+                <label className="flex items-start gap-3 p-3 border border-amber-200 bg-amber-50 rounded-lg cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData.pending_finalization || false}
+                    onChange={(e) => setFormData({ ...formData, pending_finalization: e.target.checked })}
+                    className="mt-0.5 w-4 h-4 text-amber-600"
+                  />
+                  <span>
+                    <span className="block text-sm font-medium text-gray-900">Pending finalization by garage dealer</span>
+                    <span className="block text-xs text-gray-600 mt-0.5">
+                      Shows as "Active (Pending)" in listings. Drivers can refuel here but only by credit/debit card — no refueling on account until finalized.
+                    </span>
+                  </span>
+                </label>
+              </div>
+
               <div className="mt-4">
                 <label className="block text-sm font-medium text-gray-700 mb-2">Garage Capabilities</label>
                 <p className="text-xs text-gray-500 mb-3">Select all operational scenarios that apply to this garage</p>
@@ -1128,12 +1150,8 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
                         )}
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
-                          garage.status === 'active' ? 'bg-green-100 text-green-800' :
-                          garage.status === 'suspended' ? 'bg-red-100 text-red-800' :
-                          'bg-gray-100 text-gray-800'
-                        }`}>
-                          {garage.status}
+                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${garageStatusBadgeClass(garageStatusLabel(garage))}`}>
+                          {garageStatusLabel(garage)}
                         </span>
                         <button
                           onClick={(e) => {
@@ -1171,12 +1189,11 @@ export default function GarageManagement({ onNavigate }: GarageManagementProps) 
                     </div>
                     <div>
                       <h2 className="font-bold text-gray-900 text-xl">{selectedGarage.name}</h2>
-                      <span className={`inline-block px-2 py-1 text-xs font-semibold rounded-full mt-1 ${
-                        selectedGarage.status === 'active' ? 'bg-green-100 text-green-800' :
-                        selectedGarage.status === 'suspended' ? 'bg-red-100 text-red-800' :
-                        'bg-gray-100 text-gray-800'
-                      }`}>
-                        {selectedGarage.status}
+                      <span className={`inline-block px-2 py-1 text-xs font-semibold rounded-full mt-1 ${garageStatusBadgeClass(garageStatusLabel(selectedGarage))}`}>
+                        {garageStatusLabel(selectedGarage)}
+                        {isPendingFinalization(selectedGarage) && (
+                          <span className="block text-[11px] font-normal mt-0.5">Card/debit payments only until finalized</span>
+                        )}
                       </span>
                     </div>
                   </div>

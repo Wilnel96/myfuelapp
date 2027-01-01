@@ -287,7 +287,25 @@ Deno.serve(async (req: Request) => {
         ? transactionData.paymentMethod
         : "card";
 
+    const { data: garageForPayment } = await supabase
+      .from("garages")
+      .select("pending_finalization")
+      .eq("id", transactionData.garageId)
+      .maybeSingle();
+
     if (resolvedPaymentMethod === "local_account") {
+      if (garageForPayment?.pending_finalization === true) {
+        return new Response(
+          JSON.stringify({
+            error: "This garage is pending finalization and accepts card payments only. Please pay by card or contact your administrator."
+          }),
+          {
+            status: 403,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          }
+        );
+      }
+
       const { data: chosenGarageAccount } = await supabase
         .from("organization_garage_accounts")
         .select("id, is_active")

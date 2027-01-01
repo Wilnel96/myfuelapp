@@ -33,6 +33,7 @@ export const GARAGE_COLUMNS_STRING = [
   'phone_number',
   'company_registration_number',
   'garage_capabilities',
+  'pending_finalization',
   'client_org_id',
 ] as const;
 

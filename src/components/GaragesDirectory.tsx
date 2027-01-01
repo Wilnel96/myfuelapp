@@ -36,6 +36,7 @@ interface Garage {
   branch_code: string;
   commission_rate?: number;
   status: string;
+  pending_finalization?: boolean;
   created_at: string;
   fuel_types?: string[];
   fuel_prices?: Record<string, number>;
@@ -172,6 +173,11 @@ export default function GaragesDirectory() {
 
               <div className="flex-1 overflow-hidden">
                 <h3 className="font-semibold text-gray-900 text-lg">{garage.name}</h3>
+                {garage.pending_finalization && (
+                  <span className="px-2 py-0.5 bg-amber-100 text-amber-800 text-xs font-medium rounded-full">
+                    Active (Pending)
+                  </span>
+                )}
                 <button
                   onClick={() => {
                     const fullAddress = [

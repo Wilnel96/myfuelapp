@@ -108,7 +108,7 @@ export default function MobileFuelPurchase() {
         .from('garages')
         .select(GARAGE_COLUMNS)
         .eq('organization_id', profile.organization_id)
-        .eq('status', 'active')
+        .in('status', ['active', 'pending'])
         .order('name');
 
       if (data) setGarages(data as unknown as Garage[]);

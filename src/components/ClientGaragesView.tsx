@@ -35,6 +35,7 @@ interface Garage {
   branch_code: string;
   commission_rate?: number;
   status: string;
+  pending_finalization?: boolean;
   fuel_types?: string[];
   fuel_prices?: Record<string, number>;
   fuel_brand?: string;
@@ -134,7 +135,7 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
 
       const garageIds = garageAccounts?.map(account => account.garage_id) || [];
 
-      const data = await fetchAllGarages(GARAGE_COLUMNS, (q) => q.eq('status', 'active'));
+      const data = await fetchAllGarages(GARAGE_COLUMNS, (q) => q.in('status', ['active', 'pending']));
 
       const garagesWithAccountInfo = ((data || []) as unknown as Garage[]).map(garage => {
         const accountInfo = garageAccounts?.find(acc => acc.garage_id === garage.id);
@@ -507,6 +508,11 @@ export default function ClientGaragesView({ onNavigate }: ClientGaragesViewProps
                 <div className="flex-1 overflow-hidden">
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-semibold text-gray-900 text-lg">{garage.name}</h3>
+                    {garage.pending_finalization && (
+                      <span className="px-2 py-0.5 bg-amber-100 text-amber-800 text-xs font-medium rounded-full">
+                        Active (Pending)
+                      </span>
+                    )}
                     {garage.hasAccount ? (
                       <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs font-medium rounded-full">
                         Active Account

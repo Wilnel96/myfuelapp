@@ -4,6 +4,7 @@ import PumpScanner from './PumpScanner';
 import BarcodeScanner from './BarcodeScanner';
 import { supabase, getDriverToken } from '../lib/supabase';
 import { DriverData } from './DriverAuth';
+import { garageStatusLabel, garageIsCardOnly } from '../lib/garageStatus';
 
 interface Vehicle {
   id: string;
@@ -31,6 +32,9 @@ interface Garage {
   latitude?: number;
   longitude?: number;
   accountNumber?: string | null;
+  status?: string;
+  pending_finalization?: boolean;
+  garage_capabilities?: string[];
 }
 
 interface ScanData {
@@ -343,9 +347,9 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
           .select(
             'id, organization_id, name, address_line_1, address_line_2, city, province, postal_code, country, ' +
             'latitude, longitude, email_address, phone_number, contact_persons, commission_rate, fuel_brand, ' +
-            'fuel_types, fuel_prices, other_offerings, garage_capabilities, price_zone, vat_number, status'
+            'fuel_types, fuel_prices, other_offerings, garage_capabilities, price_zone, vat_number, status, pending_finalization'
           )
-          .eq('status', 'active')
+          .in('status', ['active', 'pending'])
           .order('name'),
         supabase
           .from('organization_garage_accounts')
@@ -911,13 +915,18 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
 
     // Validate payment method for this org + garage combo before proceeding
     try {
+      // Garages still awaiting dealer finalization are card-payment only —
+      // no local account refueling is allowed at them.
+      const cardOnlyGarage = garageIsCardOnly(selectedGarage);
       const [{ data: organization }, { data: garageAccount }] = await Promise.all([
         supabase
           .from('organizations')
           .select('payment_option, daily_spending_limit, monthly_spending_limit')
           .eq('id', drawnVehicle.organization_id)
           .maybeSingle(),
-        supabase
+        cardOnlyGarage
+          ? Promise.resolve({ data: null })
+          : supabase
           .from('organization_garage_accounts')
           .select('account_number, monthly_spend_limit, deposit_amount, order_required')
           .eq('organization_id', drawnVehicle.organization_id)
@@ -926,9 +935,25 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
           .maybeSingle(),
       ]);
 
-      // When both a local account and a payment card exist, always let the
-      // driver choose — regardless of the org's default payment option.
-      if (garageAccount) {
+      if (cardOnlyGarage) {
+        const { data: paymentCard } = await supabase
+          .from('organization_payment_cards')
+          .select('id')
+          .eq('organization_id', drawnVehicle.organization_id)
+          .eq('is_active', true)
+          .eq('is_default', true)
+          .maybeSingle();
+
+        if (!paymentCard) {
+          setPaymentCheckError('This garage is pending finalization and accepts card payments only, but no active payment card is loaded for your organization. Please contact your administrator.');
+          setLoading(false);
+          return;
+        }
+
+        setPaymentOption('Card Payment');
+        setIsLocalAccount(false);
+        setPaymentCheckError('');
+      } else if (garageAccount) {
         const { data: paymentCard } = await supabase
           .from('organization_payment_cards')
           .select('id')
@@ -2434,7 +2459,16 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
                     </div>
 
                     {/* Payment method indicator */}
-                    {nearestGarage.accountNumber ? (
+                    {garageIsCardOnly(nearestGarage) ? (
+                      <div className="flex items-center gap-2 p-3 bg-amber-50 border border-amber-200 rounded-lg mb-3">
+                        <CheckCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                        <p className="text-sm text-amber-800">
+                          {garageStatusLabel(nearestGarage) === 'Active (Pending)'
+                            ? 'Active (Pending) — card/debit payment only until this garage is finalized'
+                            : 'Card/debit payment only at this garage'}
+                        </p>
+                      </div>
+                    ) : nearestGarage.accountNumber ? (
                       <div className="flex items-center gap-2 p-3 bg-teal-50 border border-teal-200 rounded-lg mb-3">
                         <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
                         <p className="text-sm text-teal-800">Garage account available — payment via account number</p>
@@ -2509,7 +2543,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
                         <option value="">Choose a garage...</option>
                         {garages.map((garage) => (
                           <option key={garage.id} value={garage.id}>
-                            {garage.name} — {garage.city}{garage.accountNumber ? ' (Garage Account)' : ''}
+                            {garage.name} — {garage.city}{garage.accountNumber ? ' (Garage Account)' : garageIsCardOnly(garage) ? ' (Card Only)' : ''}
                           </option>
                         ))}
                       </select>
@@ -2545,7 +2579,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
                       <option value="">Choose a garage to refuel at</option>
                       {garages.map((garage) => (
                         <option key={garage.id} value={garage.id}>
-                          {garage.name} — {garage.city}{garage.accountNumber ? ' (Garage Account)' : ''}
+                          {garage.name} — {garage.city}{garage.accountNumber ? ' (Garage Account)' : garageIsCardOnly(garage) ? ' (Card Only)' : ''}
                         </option>
                       ))}
                     </select>
