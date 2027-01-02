@@ -31,7 +31,7 @@ interface FuelTransactionRequest {
   locationAccuracy?: number;
   locationProvider?: string;
   fuelOrderId?: string | null;
-  paymentMethod?: "card" | "local_account";
+  paymentMethod?: "card" | "local_account" | "personal_card";
 }
 
 Deno.serve(async (req: Request) => {
@@ -282,8 +282,10 @@ Deno.serve(async (req: Request) => {
     // Resolve payment method. When the driver was offered a choice (garage account +
     // card both available), the client sends the chosen method explicitly.
     let resolvedFuelCardId: string | null = null;
-    let resolvedPaymentMethod: "card" | "local_account" =
-      transactionData.paymentMethod === "local_account" || transactionData.paymentMethod === "card"
+    let resolvedPaymentMethod: "card" | "local_account" | "personal_card" =
+      transactionData.paymentMethod === "local_account" ||
+      transactionData.paymentMethod === "card" ||
+      transactionData.paymentMethod === "personal_card"
         ? transactionData.paymentMethod
         : "card";
 
@@ -324,7 +326,7 @@ Deno.serve(async (req: Request) => {
           }
         );
       }
-    } else {
+    } else if (resolvedPaymentMethod === "card") {
       const { data: defaultCard } = await supabase
         .from("organization_payment_cards")
         .select("id")

@@ -171,9 +171,7 @@ export default function MobileGarageDirectory({ onBack, organizationId }: Mobile
       const districtMatch = (garage.magisterial_district || '').toLowerCase().includes(term);
       const provinceMatch = garage.province.toLowerCase().includes(term);
       const brandMatch = (garage.fuel_brand || '').toLowerCase().includes(term);
-      const accountMatch = garage.hasAccount
-        ? term === 'active account' || 'active account'.includes(term)
-        : false;
+      const accountMatch = garage.hasAccount && term === 'active account';
 
       let offeringsMatch = false;
       if (garage.other_offerings) {

@@ -82,7 +82,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
     provider: string;
   } | null>(null);
 
-  const [currentStep, setCurrentStep] = useState<'garage_selection' | 'payment_choice' | 'location_confirmation' | 'license_scan' | 'spending_check' | 'authorized' | 'fuel_details' | 'pin_entry' | 'scan_to_till' | 'authorization_pending'>('garage_selection');
+  const [currentStep, setCurrentStep] = useState<'garage_selection' | 'payment_choice' | 'own_payment_choice' | 'location_confirmation' | 'license_scan' | 'spending_check' | 'authorized' | 'fuel_details' | 'pin_entry' | 'scan_to_till' | 'authorization_pending'>('garage_selection');
   const [selectedGarageId, setSelectedGarageId] = useState('');
   const [spendingLimitInfo, setSpendingLimitInfo] = useState<{
     hasLimit: boolean;
@@ -114,7 +114,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
   const [garages, setGarages] = useState<Garage[]>([]);
   const [garageAccountNumber, setGarageAccountNumber] = useState<string>('');
   const [isLocalAccount, setIsLocalAccount] = useState(false);
-  const [paymentOption, setPaymentOption] = useState<'Card Payment' | 'Local Account' | null>(null);
+  const [paymentOption, setPaymentOption] = useState<'Card Payment' | 'Local Account' | 'Own Payment' | null>(null);
   const [pinInput, setPinInput] = useState('');
   const [nfcStatus, setNfcStatus] = useState<'idle' | 'writing' | 'success' | 'failed' | 'not_supported'>('idle');
   const [showAccountDetails, setShowAccountDetails] = useState(false);
@@ -504,6 +504,13 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
           setEncryptedCardData(paymentCard);
         }
         console.log('[FuelPurchase] Payment flow: Card Payment (chosen at garage selection)');
+      }
+
+      // Driver paying with own card/cash records the purchase without limit checks
+      if (paymentOption === 'Own Payment') {
+        setSpendingLimitInfo(null);
+        setCurrentStep('authorized');
+        return;
       }
 
       const fuelPrice = selectedGarage.fuel_prices?.[drawnVehicle.fuel_type || ''] || 0;
@@ -945,7 +952,10 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
           .maybeSingle();
 
         if (!paymentCard) {
-          setPaymentCheckError('This garage is pending finalization and accepts card payments only, but no active payment card is loaded for your organization. Please contact your administrator.');
+          // No company card loaded — ask the driver how they will pay
+          setChoiceLimitInfo(null);
+          setPaymentCheckError('');
+          setCurrentStep('own_payment_choice');
           setLoading(false);
           return;
         }
@@ -1000,7 +1010,8 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
         setGarageAccountNumber(garageAccount.account_number);
         setPaymentCheckError('');
       } else {
-        // No local account at this garage — pay by card if one is loaded
+        // No local account at this garage — company card if one is loaded,
+        // otherwise let the driver record how they paid (own card/cash)
         const { data: paymentCard } = await supabase
           .from('organization_payment_cards')
           .select('id')
@@ -1010,7 +1021,9 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
           .maybeSingle();
 
         if (!paymentCard) {
-          setPaymentCheckError('No payment method available. This garage has no local account for your organization and no active payment card is loaded. Please contact your administrator.');
+          setChoiceLimitInfo(null);
+          setPaymentCheckError('');
+          setCurrentStep('own_payment_choice');
           setLoading(false);
           return;
         }
@@ -1040,6 +1053,21 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
     setError('');
     setPaymentOption(choice);
     setIsLocalAccount(choice === 'Local Account');
+    setCurrentStep('location_confirmation');
+  };
+
+  const handleOwnPaymentChoice = (usedCompanyCard: boolean) => {
+    setError('');
+    if (usedCompanyCard) {
+      setPaymentOption('Card Payment');
+      setIsLocalAccount(false);
+      setCurrentStep('location_confirmation');
+      return;
+    }
+    // Driver pays with their own card/cash — recorded as a personal payment,
+    // no spending-limit or card checks apply to this flow.
+    setPaymentOption('Own Payment');
+    setIsLocalAccount(false);
     setCurrentStep('location_confirmation');
   };
 
@@ -1149,7 +1177,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
           isMockLocation: locationMetadata?.isMock || false,
           locationAccuracy: locationMetadata?.accuracy || null,
           locationProvider: locationMetadata?.provider || null,
-          paymentMethod: isLocalAccount ? 'local_account' : 'card',
+          paymentMethod: paymentOption === 'Local Account' ? 'local_account' : paymentOption === 'Own Payment' ? 'personal_card' : 'card',
         }),
       });
 
@@ -1256,7 +1284,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
       console.log('[FuelPurchase] isLocalAccount:', isLocalAccount);
       console.log('[FuelPurchase] ==========================================');
 
-      if (paymentOption === 'Local Account' || paymentOption === 'Card Payment') {
+      if (paymentOption === 'Local Account' || paymentOption === 'Card Payment' || paymentOption === 'Own Payment') {
         // PIN was already verified before this point — go straight to scan_to_till
         console.log('[FuelPurchase] ✅ Transaction created, moving to scan_to_till for:', paymentOption);
         setCurrentStep('scan_to_till');
@@ -1343,6 +1371,11 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
     }
     if (paymentOption === 'Card Payment' && !encryptedCardData) {
       setNfcStatus('failed');
+      return;
+    }
+    if (paymentOption === 'Own Payment') {
+      setNfcStatus('not_supported');
+      setShowAccountDetails(true);
       return;
     }
 
@@ -1508,6 +1541,57 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
                       : `R ${choiceLimitInfo.driverMonthly!.toFixed(2)}`}
                 </p>
               )}
+            </button>
+          </div>
+
+          <button
+            onClick={() => {
+              setCurrentStep('garage_selection');
+              setDistanceFromGarage(null);
+              setLocationMismatch(false);
+            }}
+            className="w-full mt-6 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (currentStep === 'own_payment_choice') {
+    const selectedGarage = garages.find(g => g.id === selectedGarageId);
+    return (
+      <div className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
+        <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">How Will You Pay?</h2>
+          <p className="text-gray-600 text-sm text-center mb-6">
+            Your organization has no account with {selectedGarage?.name || 'this garage'} and no company payment card is loaded. Record how you will pay.
+          </p>
+
+          {selectedGarage && (
+            <div className="bg-blue-50 rounded-lg p-4 mb-6">
+              <p className="text-sm font-medium text-blue-900 mb-2">Selected Garage:</p>
+              <p className="text-base font-bold text-blue-900">{selectedGarage.name}</p>
+              <p className="text-sm text-blue-700">{selectedGarage.address}, {selectedGarage.city}</p>
+            </div>
+          )}
+
+          <div className="space-y-3">
+            <button
+              onClick={() => handleOwnPaymentChoice(true)}
+              className="w-full text-left bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 hover:border-blue-400 rounded-lg p-4 transition-colors"
+            >
+              <p className="text-base font-bold text-blue-900">Company Card</p>
+              <p className="text-sm text-blue-700 mt-1">Pay using the organization's payment card</p>
+            </button>
+
+            <button
+              onClick={() => handleOwnPaymentChoice(false)}
+              className="w-full text-left bg-gray-50 hover:bg-gray-100 border-2 border-gray-200 hover:border-gray-400 rounded-lg p-4 transition-colors"
+            >
+              <p className="text-base font-bold text-gray-900">My Own Card / Cash</p>
+              <p className="text-sm text-gray-600 mt-1">Pay personally — the purchase is recorded so you can be reimbursed</p>
             </button>
           </div>
 
@@ -2094,7 +2178,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
           )}
 
           {/* NFC Tap Button */}
-          {(nfcStatus === 'idle' || nfcStatus === 'failed') && (
+          {paymentOption !== 'Own Payment' && (nfcStatus === 'idle' || nfcStatus === 'failed') && (
             <button
               onClick={writeToNFC}
               disabled={nfcStatus === 'writing'}
@@ -2106,7 +2190,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
           )}
 
           {/* Show Account Details Button or Details */}
-          {(nfcStatus === 'failed' || nfcStatus === 'not_supported' || showAccountDetails) && (paymentOption === 'Local Account' ? garageAccountNumber : encryptedCardData) && (
+          {(nfcStatus === 'failed' || nfcStatus === 'not_supported' || showAccountDetails) && (paymentOption === 'Local Account' ? garageAccountNumber : paymentOption === 'Card Payment' ? encryptedCardData : true) && (
             <>
               {!showAccountDetails && (
                 <button
@@ -2134,7 +2218,7 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
                           <p className="text-2xl font-bold text-amber-900">{drawnVehicle?.vehicle_number || drawnVehicle?.registration_number}</p>
                         </div>
                       </>
-                    ) : (
+                    ) : paymentOption === 'Card Payment' ? (
                       <>
                         <div>
                           <p className="text-xs text-amber-700 mb-1">Card</p>
@@ -2145,12 +2229,19 @@ export default function DriverMobileFuelPurchase({ driver, onLogout, onComplete 
                           <p className="text-2xl font-bold text-amber-900">{drawnVehicle?.vehicle_number || drawnVehicle?.registration_number}</p>
                         </div>
                       </>
+                    ) : (
+                      <div>
+                        <p className="text-xs text-amber-700 mb-1">Payment</p>
+                        <p className="text-2xl font-bold text-amber-900">Paid Personally</p>
+                      </div>
                     )}
                   </div>
                   <p className="text-xs text-amber-700 mt-3 italic">
                     {paymentOption === 'Local Account'
                       ? 'Provide these numbers to the garage attendant'
-                      : 'Encrypted card data will be transmitted via NFC'}
+                      : paymentOption === 'Card Payment'
+                        ? 'Encrypted card data will be transmitted via NFC'
+                        : 'This purchase is recorded as paid with your own card or cash'}
                   </p>
                 </div>
               )}
